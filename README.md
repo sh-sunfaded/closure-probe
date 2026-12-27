@@ -48,8 +48,8 @@ To measure your own network, pass a function of the form above instead of `subje
 ## Research records
 
 - [Measurement details](docs/measurements.md): metric definitions and how to run each experiment
+- [Research record index](docs/research-records.md): frozen criteria, task orders, reports, and result directories
 - [FREEZE.md](FREEZE.md): criteria fixed before the experiments (Japanese)
-- `REPORT-*.md`: results of each experiment (Japanese)
 
 ## Development
 
