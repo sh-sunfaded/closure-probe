@@ -28,8 +28,8 @@ from .quat import E, normalize, perturb, qinv, qmul
 from .subjects import Subject
 from .verdict import NONTRIVIAL_RATIO_FLOOR, classify
 
-# (nichika-scorer)は前提(決定20、本人指示で任意から前提へ)。純標準ライブラリの保証は破棄した。
-from nichika_scorer import GaugeScorer as _GaugeScorer
+# (closure-scorer)は前提(決定20、本人指示で任意から前提へ)。純標準ライブラリの保証は破棄した。
+from closure_scorer import GaugeScorer as _GaugeScorer
 
 HIDDEN_WIDTHS = (2, 4, 8)
 RUNGS = ("affine20", "hidden24", "hidden48", "hidden96")
@@ -300,7 +300,7 @@ def high_optimize(
     証明テストの対照側)。(abort_log)は打ち切り回数の観測用で、打ち切った
     反復番号を1件ずつ積む(検査専用、意味論には関与しない)。
 
-    (scorer)は(nichika-scorer)の縫い目(決定20)。(None)なら上記の(python)正本の
+    (scorer)は(closure-scorer)の縫い目(決定20)。(None)なら上記の(python)正本の
     閉包で、意味論・演算順序は不変。渡されれば((GaugeScorer)互換: (score(params))と
     (decide(params, best))を持つもの)スコア評価をそこへ委ねる。提案乱数・歩幅・受理判定・
     丸めは(python)のまま。切り替えは明示的な引数のみ(環境変数は使わない)。
@@ -317,7 +317,7 @@ def high_optimize(
     thetas = [float(t) for t in thetas]
 
     def score(params, best=None) -> tuple[float, float, float]:
-        """(best)を渡さなければ全掃引角を計算した完全な3値((nichika)の照合対象)。"""
+        """(best)を渡さなければ全掃引角を計算した完全な3値((closure_probe)の照合対象)。"""
         s, cons, ratio, _ = score_params(rung, params, cache, thetas, lam, best=best)
         return s, cons, ratio
 
@@ -410,7 +410,7 @@ def high_curve(
     最適化標本はseed、提案乱数列はseed+1(全(段, lambda)で同一列=
     共通乱数による(lambda)間の比較)、検定測定はseed+2(恒等段と全段で共通)。
 
-    (use_scorer)が真なら各(段, lambda)に(nichika_scorer.GaugeScorer)を構築して
+    (use_scorer)が真なら各(段, lambda)に(closure_scorer.GaugeScorer)を構築して
     (high_optimize)へ渡す((bit)同一、決定20)。既定は(python)正本。
     """
     thetas = [float(t) for t in thetas]
@@ -422,7 +422,7 @@ def high_curve(
     for rung in rungs:
         rung_iters = iters if iters_by_rung is None else iters_by_rung[rung]
         for lam in lambdas:
-            # (nichika-scorer)が知る段は旧8段のみ。M1-hの補間段は(python)正本で評価する((bit)同一の範囲内)。
+            # (closure-scorer)が知る段は旧8段のみ。M1-hの補間段は(python)正本で評価する((bit)同一の範囲内)。
             scorer = (
                 _GaugeScorer(rung=rung, lam=float(lam), thetas=thetas, cache=cache)
                 if use_scorer and rung not in M1H_FREE_PREFIX

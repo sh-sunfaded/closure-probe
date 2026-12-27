@@ -959,7 +959,7 @@
    0.4
   ],
   "boot_b": 2000,
-  "acceptor": "nichika.verdict.classify (block 1)",
+  "acceptor": "closure_probe.verdict.classify (block 1)",
   "bench": "blocks 8 and 9 (M2)",
   "arm": "kappa なし",
   "training": "選定表の train(部品と同じ乱数種・学習長)で学習し直す。新規学習はしない"
@@ -974,10 +974,10 @@
  "controls_rule": "対照(陽性 500/500 受理、陰性 0/500 受理)が完全分離しなければ判定を出さない(TASK-REV2.md 第9節)",
  "judgement_once": "判定は32点(照合で外れた被験体を除く)がそろった時点で1回だけ行う。途中の集計で判定しない",
  "analysis_files": {
-  "nichika/rev1.py": "e8383ec5653f6c26861e6e99e83394d68edd2e62645f1ce37232af0974dd8294",
-  "scripts/drive_rev1.py": "4e09353639fe9d16d46ca4d220ef738925254ccfe3cae49bb3406601131e2141",
-  "tests/test_rev1.py": "56fc58581b42ad9ea8f0610835b96c007026a034deea315ac583c98c2c3c4699",
-  "theory/rev1_check.py": "cad97e64def183e204a3ac53ecaeebfea64ee4ad7992f3952b75416b77f23a9e"
+  "closure_probe/rev1.py": "e8383ec5653f6c26861e6e99e83394d68edd2e62645f1ce37232af0974dd8294",
+  "scripts/drive_rev1.py": "39da3921259b06ed59b4b6c8a238456d17c64925ff2874b47bbea062dcf1ef07",
+  "tests/test_rev1.py": "b6aca477843df6067b5cd9ae897ae684177ce9b5851e17de0b23f3934cfdbcb2",
+  "theory/rev1_check.py": "267330da1232a1e7a304874edcaed1c7a3cf07f788b02235f70a4f03bb7e211f"
  }
 }
 ```
@@ -989,4 +989,4 @@ python3 -m unittest tests.test_rev1 -v
 python3 theory/rev1_check.py
 ```
 
-(tests/test_rev1.py) は、上のブロックの (analysis_files) のハッシュ、(nichika/rev1.py) の定数、第8.10節の登録ブロックの (SHA-256)、第8.2節・第8.4節・第8.6節・第8.8節の登録ブロックが変わっていないこと、選定表が規則から再現できることを確かめる。(theory/rev1_check.py) は (nichika) の部品を使わずに、第8.10節の登録ブロックと実測の部品だけから (P9)(P10) を再計算する。
+(tests/test_rev1.py) は、上のブロックの (analysis_files) のハッシュ、(closure_probe/rev1.py) の定数、第8.10節の登録ブロックの (SHA-256)、第8.2節・第8.4節・第8.6節・第8.8節の登録ブロックが変わっていないこと、選定表が規則から再現できることを確かめる。(theory/rev1_check.py) は (closure_probe) の部品を使わずに、第8.10節の登録ブロックと実測の部品だけから (P9)(P10) を再計算する。

@@ -8,7 +8,7 @@ import random
 import sys
 import unittest
 
-from nichika import rev1, t1, t2, t3, t4, t5, t6
+from closure_probe import rev1, t1, t2, t3, t4, t5, t6
 
 _ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 

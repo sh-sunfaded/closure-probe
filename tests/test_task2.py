@@ -8,10 +8,10 @@ import math
 import random
 import unittest
 
-from nichika.measure import measure, measure_layers
-from nichika.quat import normalize, perturb, qdist, qinv, qmul, rand_pure_unit, rotation_q
-from nichika.subjects import ConstantSubject, ExactActionSubject, ExactProductSubject, MLPSubject
-from nichika.verdict import VERDICT_A, VERDICT_D, VERDICT_NON_CLOSURE, classify
+from closure_probe.measure import measure, measure_layers
+from closure_probe.quat import normalize, perturb, qdist, qinv, qmul, rand_pure_unit, rotation_q
+from closure_probe.subjects import ConstantSubject, ExactActionSubject, ExactProductSubject, MLPSubject
+from closure_probe.verdict import VERDICT_A, VERDICT_D, VERDICT_NON_CLOSURE, classify
 
 Q = normalize((0.3, 0.5, -0.2, 0.7))
 

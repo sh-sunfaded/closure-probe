@@ -2,8 +2,8 @@
 import json
 import unittest
 
-from nichika.m1d import run_m1d
-from nichika.subjects import MLPSubject
+from closure_probe.m1d import run_m1d
+from closure_probe.subjects import MLPSubject
 
 
 def _small_kwargs():

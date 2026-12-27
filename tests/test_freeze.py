@@ -4,9 +4,9 @@ import json
 import os
 import unittest
 
-from nichika import capacity, m1c, m1d, m1e, m1f, m1g, m1h, m2, m2r, m2r2, rungs, verdict
-from nichika.measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS
-from nichika.stats import B_DEFAULT, CI_LEVEL
+from closure_probe import capacity, m1c, m1d, m1e, m1f, m1g, m1h, m2, m2r, m2r2, rungs, verdict
+from closure_probe.measure import DEFAULT_THETAS, TASK2_ANGLES_RAD, TASK2_AXIS
+from closure_probe.stats import B_DEFAULT, CI_LEVEL
 
 _FREEZE_PATH = os.path.join(os.path.dirname(__file__), "..", "FREEZE.md")
 
@@ -263,7 +263,7 @@ class TestFreeze(unittest.TestCase):
         for rel, expected in b["analysis_files"].items():
             actual = hashlib.sha256(open(os.path.join(root, rel), "rb").read()).hexdigest()
             self.assertEqual(actual, expected, rel)
-        self.assertNotIn("nichika/m2r.py", self.block["analysis_files"])
+        self.assertNotIn("closure_probe/m2r.py", self.block["analysis_files"])
         pr = b["proposal"]
         self.assertEqual((pr["r"], pr["n_x"], pr["n_g"]), (m2r.R, m2r.N_X, m2r.N_G))
         self.assertEqual((pr["r"], pr["n_x"], pr["n_g"]), (m2.R, m2.N_X, m2.N_G))
@@ -295,8 +295,8 @@ class TestFreeze(unittest.TestCase):
         for rel, expected in b["analysis_files"].items():
             actual = hashlib.sha256(open(os.path.join(root, rel), "rb").read()).hexdigest()
             self.assertEqual(actual, expected, rel)
-        self.assertNotIn("nichika/m2r2.py", self.block["analysis_files"])
-        self.assertNotIn("nichika/m2r2.py", self.m2r_block["analysis_files"])
+        self.assertNotIn("closure_probe/m2r2.py", self.block["analysis_files"])
+        self.assertNotIn("closure_probe/m2r2.py", self.m2r_block["analysis_files"])
         self.assertEqual(b["search"]["candidates"], [dict(c) for c in m2r2.EXTRA_CANDIDATES])
         self.assertEqual(set(b["search"]["identity_cons_max"]), set(m2r2.EXTRA_KEYS))
         self.assertEqual(b["selection"]["selected"], m2r2.SECOND_POINTS[0])

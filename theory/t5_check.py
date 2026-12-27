@@ -1,11 +1,11 @@
-"""第8.12節の (P11)(P12)(P13) の判定を、nichika を読まずに部品から独立に再現する(標準ライブラリのみ)。
+"""第8.12節の (P11)(P12)(P13) の判定を、closure_probe を読まずに部品から独立に再現する(標準ライブラリのみ)。
 
 使い方(repo根から):
     python3 theory/t5_check.py            # t5-results/parts/ の部品と THEORY-TRUST.md 第8.12節の登録ブロックから判定
     python3 theory/t5_check.py --json
 
 当てはめ値・表・区間・判定規則の定数は THEORY-TRUST.md 第8.12節の登録ブロックの本文から読み、受理数と恒等段の照合は部品から読む。
-nichika/t5.py とは別の実装(逆正規はニュートン法、Fisher の区間は対数の式、二項の上側確率は和の補数)で計算する。
+closure_probe/t5.py とは別の実装(逆正規はニュートン法、Fisher の区間は対数の式、二項の上側確率は和の補数)で計算する。
 """
 import json
 import math

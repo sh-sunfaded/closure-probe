@@ -3,7 +3,7 @@ import math
 import random
 import unittest
 
-from nichika.quat import (
+from closure_probe.quat import (
     E, perturb, qdist, qinv, qmean, qmul, qnorm, rand_unit_q,
 )
 

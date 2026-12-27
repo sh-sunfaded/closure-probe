@@ -1,17 +1,17 @@
-"""(nichika-scorer)の縫い目の等価試験(TASK-SCORER第4節、決定20)。
+"""(closure-scorer)の縫い目の等価試験(TASK-SCORER第4節、決定20)。
 
 縮小プロトコル(掃引角2・標本5x4・反復50)で、(high_optimize)の(scorer)あり/なしの結果
 (params・accepts・opt_score・opt_cons_max・opt_ratio_min・penalty)が
 全8段x(lambda)0/0.01/0.1の24条件で完全一致することを検査する。
-(nichika_scorer)は前提(未導入ならimportで失敗する)。
+(closure_scorer)は前提(未導入ならimportで失敗する)。
 """
 import unittest
 
-from nichika.rungs import M1G_RUNGS, RUNGS, build_opt_cache, high_optimize
+from closure_probe.rungs import M1G_RUNGS, RUNGS, build_opt_cache, high_optimize
 
 from test_early_reject import ALL_RUNGS, CACHE_SEED, ITERS, LAMBDAS, OPT_N_G, OPT_N_X, SIGMA, THETAS, distorted_subject
 
-from nichika_scorer import GaugeScorer
+from closure_scorer import GaugeScorer
 
 
 class TestScorerSeam(unittest.TestCase):
@@ -57,7 +57,7 @@ class TestScorerSeam(unittest.TestCase):
         import inspect
 
         self.assertIsNone(inspect.signature(high_optimize).parameters["scorer"].default)
-        self.assertFalse(inspect.signature(__import__("nichika.rungs", fromlist=["x"]).high_curve).parameters["use_scorer"].default)
+        self.assertFalse(inspect.signature(__import__("closure_probe.rungs", fromlist=["x"]).high_curve).parameters["use_scorer"].default)
 
 
 if __name__ == "__main__":

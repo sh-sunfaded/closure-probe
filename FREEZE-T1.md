@@ -52,7 +52,7 @@
    0.2,
    0.4
   ],
-  "acceptor": "nichika.verdict.classify (block 1)",
+  "acceptor": "closure_probe.verdict.classify (block 1)",
   "bench": "blocks 8 and 9"
  },
  "p1_intervals": {
@@ -76,8 +76,8 @@
  "identity_rule": "学習し直した恒等段の一貫性(検定標本の掃引角最大、小数6桁)が探索の記録と一致しない構成があれば判定を出さない",
  "f5_rule": "P1・P2のいずれかが「不支持」なら、第4段階の設計は保ったまま理論を修正する(段階の再設計はしない)。修正は新しい理論文書と新しい事前登録で行い、外れた予測文言と判定は履歴として残す。両方「支持」なら理論は修正しない。",
  "analysis_files": {
-  "nichika/t1.py": "1e8bc02612ffb8e5de93b34d99f0cc83fd1b42229d37768af9e73e4aadafcd1a",
-  "scripts/drive_t1.py": "5057a583234fd3616fde5941e6b0fcc867329f0ad668810759c3f6e2fb6a38b5"
+  "closure_probe/t1.py": "3ac87e907d288dffaf0d5f4cf7f8f9f054081e6af9adabfe97189484e010d5d3",
+  "scripts/drive_t1.py": "7d7f4407b1aa04647bd287b1baa97fa213bb9297047d64baa3a99d1b41565012"
  }
 }
 ```
@@ -88,4 +88,4 @@
 python3 -m unittest tests.test_t1 -v
 ```
 
-(tests/test_t1.py) は、上のブロックの (analysis_files) のハッシュ、(nichika/t1.py) の定数、(THEORY-TRUST.md) の登録ブロックの (SHA-256) が記録どおりであることを確かめる。
+(tests/test_t1.py) は、上のブロックの (analysis_files) のハッシュ、(closure_probe/t1.py) の定数、(THEORY-TRUST.md) の登録ブロックの (SHA-256) が記録どおりであることを確かめる。

@@ -214,7 +214,7 @@ P8_MIN_BANDS = 2  # 3帯のうちこの数以上が区間内なら「復帰」
 
 # ---- 登録値の写し(THEORY-TRUST.md 第8.8節、封印コミットのあとに書き写した値。実測の前に凍結する) ----
 REGISTRATION = {"document": "THEORY-TRUST.md", "section": "8.8", "commit": "628e3fccbd3260c87b398b6653a3818adc25bcfe",
-                "block_sha256": "f839099f72800984d975a077d525ceb1af88308e58a535e9523507f7e5e94f3c",
+                "block_sha256": "3b76fb0edb1f46e90d20bbd431a614683ff80a706fec387a848330f01b2afb18",
                 "file_sha256_at_seal": "75ff8e5b017f4496e7b52de2f1fabc510395095817ac790f26b82387617a893f"}
 SELECTION = (
     {"point": "W1", "subject": "width2x_k20", "family": "width2x", "source": "t2-results/search", "file": "t2-results/search/ladder_width2x_k20.json", "kind": "ladder", "train": {"sizes": [8, 48, 48, 4], "seed_subject": 22400, "seed_train": 22500, "steps": 19200}, "M_plain": 0.151517, "loc_plain": 0.4327, "seed_base": 78000, "p7": {"rung": "hidden192x2", "lam": 0.0, "stage_verdict": "NON_CLOSURE", "M_kappa": 0.174438, "D": 3.2822, "loc_kappa": 0.0669, "sign_pred": -1}},

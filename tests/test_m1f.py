@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from nichika.m1f import (
+from closure_probe.m1f import (
     cutoff_condition_1,
     classify_curve,
     assemble_report,
@@ -14,8 +14,8 @@ from nichika.m1f import (
     task_q,
     train_subject,
 )
-from nichika.measure import TASK2_ANGLES_RAD, TASK2_AXIS
-from nichika.quat import rotation_q
+from closure_probe.measure import TASK2_ANGLES_RAD, TASK2_AXIS
+from closure_probe.quat import rotation_q
 
 
 def _small_kwargs():

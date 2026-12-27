@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install nichika-scorer (sdist build, prerequisite)
-        run: python -m pip install nichika-scorer
+      - name: Install closure-scorer (sdist build, prerequisite)
+        run: python -m pip install closure-scorer
       - name: Run tests
         run: python -m unittest discover -s tests -v

@@ -4,10 +4,10 @@ import os
 import random
 import unittest
 
-from nichika import m2
-from nichika.measure import measure_full
-from nichika.rungs import make_kappa
-from nichika.subjects import ExactProductSubject
+from closure_probe import m2
+from closure_probe.measure import measure_full
+from closure_probe.rungs import make_kappa
+from closure_probe.subjects import ExactProductSubject
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 

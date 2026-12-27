@@ -3,7 +3,7 @@ import json
 import os
 import unittest
 
-from nichika import m1h, m2, m2r, m2r2
+from closure_probe import m1h, m2, m2r, m2r2
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 

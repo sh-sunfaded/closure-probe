@@ -37,7 +37,7 @@ FIT = {"a0": -0.2522226631367379, "c_both3x": 0.43756334466462454, "b": 39.91547
 # ---- 登録値の写し(THEORY-TRUST.md 第8.12節、封印コミットのあとに書き写した値。実測の前に凍結する) ----
 REGISTRATION = {"document": "THEORY-TRUST.md", "section": "8.12", "version": "theory-trust-t5-2026-12-17",
                 "commit": "b1b781167607b1f10056ae10e16c2753dcbc61e2",
-                "block_sha256": "559b9d06735e7fed3275d0e91f28d1be15cab808ada4356d4a70f0c23153a0e3",
+                "block_sha256": "fbcaa9638834058ba6a209faa7e6def120ddd6c55e272615350507fce7f99b93",
                 "file_sha256_at_seal": "b224ae9b321f287f875d87fe33cec3f0dc770fbbf225951303f7bdc3e54a4edf"}
 
 N_PAIRS = 20

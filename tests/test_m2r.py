@@ -3,9 +3,9 @@ import json
 import os
 import unittest
 
-from nichika import m1h, m2, m2r
-from nichika.measure import measure_full
-from nichika.subjects import ExactProductSubject
+from closure_probe import m1h, m2, m2r
+from closure_probe.measure import measure_full
+from closure_probe.subjects import ExactProductSubject
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 

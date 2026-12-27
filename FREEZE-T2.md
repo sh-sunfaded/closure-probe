@@ -20,7 +20,7 @@
   "document": "THEORY-TRUST.md",
   "section": "8.4",
   "commit": "016635d4a01dd6de17e9a8b3673fabc126adfbdd",
-  "block_sha256": "4e2bd088e3cadf4ad7d4a2f74c7343143e646142b6bca35afa420f354b63ba8e",
+  "block_sha256": "e01b70c6cc381eea82d6663d6e252a8beb83b7ad2a406256b89cbbabbc12de86",
   "file_sha256_at_seal": "e8002c9bef4db0a8fe802deec851a8a8d2d5837789fed600273ea49f8e478b3b"
  },
  "selection": [
@@ -108,7 +108,7 @@
    0.4
   ],
   "boot_b": 2000,
-  "acceptor": "nichika.verdict.classify (block 1)",
+  "acceptor": "closure_probe.verdict.classify (block 1)",
   "bench": "blocks 8 and 9"
  },
  "p4_intervals": {
@@ -137,9 +137,9 @@
  "identity_rule": "学習し直した恒等段と(kappa)段の一貫性(検定標本の掃引角最大、小数6桁)が選定表と一致しない点があれば判定を出さない",
  "controls_rule": "対照(陽性 500/500 受理、陰性 0/500 受理)が完全分離しなければ判定を出さない(TASK-T2.md 第7節(d))",
  "analysis_files": {
-  "nichika/t2.py": "7f6f01a43d68eec9e8512fb943d48c17996519920804826239132ef29d89c37f",
-  "scripts/drive_t2.py": "f07d449c761d33fae8475a3bc42712b1a3e25930b3a0b034054afff154f92272",
-  "tests/test_t2.py": "727fb5c2f1e0cd46667c31912e40cb6a7565db2c7a3abdfdb85eef06268e4158"
+  "closure_probe/t2.py": "fa17a53c6f83e9008a8544045afdf4df066a1a7f2c45d07a979d0b32f7dffb18",
+  "scripts/drive_t2.py": "fdfb883ee1ae824e8e2b1e777da34fd6ca17d92f16dedba88f82f2e224a8e239",
+  "tests/test_t2.py": "ce94395fa81005e78068d4d5e165525fa5ec3c0193a49e82a9b38d63abf7dd29"
  }
 }
 ```
@@ -150,4 +150,4 @@
 python3 -m unittest tests.test_t2 -v
 ```
 
-(tests/test_t2.py) は、上のブロックの (analysis_files) のハッシュ、(nichika/t2.py) の定数、第8.4節の登録ブロックの (SHA-256)、第8.2節の登録ブロックが変わっていないことを確かめる。
+(tests/test_t2.py) は、上のブロックの (analysis_files) のハッシュ、(closure_probe/t2.py) の定数、第8.4節の登録ブロックの (SHA-256)、第8.2節の登録ブロックが変わっていないことを確かめる。

@@ -52,7 +52,7 @@ def run_demo(steps=1200, batch=16, lr=0.05, seed=42, thetas=DEFAULT_THETAS, json
         }
         print(json.dumps(payload, ensure_ascii=False, indent=1))
         return 0
-    print("Nichika 実演(判定文言は凍結版・2026-12-03)")
+    print("Closure Probe 実演(判定文言は凍結版・2026-12-03)")
     for theta in thetas:
         print(f"\ntheta={theta}")
         print("被験体 | 非自明性 | 一貫性 | 準同型性 | クロス帰無 | 判定")
@@ -98,7 +98,7 @@ def run_demo(steps=1200, batch=16, lr=0.05, seed=42, thetas=DEFAULT_THETAS, json
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="nichika", description="学習済みネットの閉包測定器")
+    parser = argparse.ArgumentParser(prog="closure-probe", description="学習済みネットの閉包測定器")
     parser.add_argument("command", choices=["demo", "m1c", "m1d", "m1e", "m1f", "m1g"], help="demo: 実演 / m1c: 本測定(1条件) / m1d: ドリフト曲線 / m1e: 容量曲線 / m1f: 高段容量曲線 / m1g: 漸近容量曲線(格子点指定)")
     parser.add_argument("--steps", type=int, default=1200, help="本被験体の学習ステップ数(m1c)")
     parser.add_argument("--seed", type=int, default=42, help="乱数種(demo)")

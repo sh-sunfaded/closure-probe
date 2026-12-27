@@ -214,7 +214,7 @@ def new_sources(root: str = ROOT) -> list:
 # ---- 本測定(第6節、(T1)と(M2R)の作法を踏襲) ----
 # 選定表・提案乱数種の基点・登録の値は FREEZE-T2.md で凍結する(下の定数がその写し)。
 REGISTRATION = {"document": "THEORY-TRUST.md", "section": "8.4", "commit": "016635d4a01dd6de17e9a8b3673fabc126adfbdd",
-                "block_sha256": "4e2bd088e3cadf4ad7d4a2f74c7343143e646142b6bca35afa420f354b63ba8e",
+                "block_sha256": "e01b70c6cc381eea82d6663d6e252a8beb83b7ad2a406256b89cbbabbc12de86",
                 "file_sha256_at_seal": "e8002c9bef4db0a8fe802deec851a8a8d2d5837789fed600273ea49f8e478b3b"}
 SELECTION = (
     {"point": "U1", "subject": "both3x_k44", "source": "t2-results/search", "rung": "hidden24", "lam": 0.0,

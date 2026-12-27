@@ -18,7 +18,7 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from nichika import t2, t3
+from closure_probe import t2, t3
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 RESULTS_DIR = os.path.join(ROOT, t3.RESULTS)
@@ -35,7 +35,7 @@ def run_ladder(key: str, *, smoke: bool, force: bool, use_scorer: bool) -> str:
         return f"既にある: {path}"
     started = time.time()
     if smoke:
-        from nichika.m1h import FULL_RUNGS
+        from closure_probe.m1h import FULL_RUNGS
 
         kw = dict(steps=200, n_x=5, n_g=4, opt_n_x=5, opt_n_g=4, iters_by_rung={r: 5 for r in FULL_RUNGS}, linear_iters=5, lambdas=(0.0,))
         rep = t3.run_ladder_part(key, use_scorer=use_scorer, **kw)

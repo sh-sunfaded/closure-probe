@@ -1,0 +1,452 @@
+{
+  "date": "2026-12-27",
+  "registrations": [
+    {
+      "module": "t1",
+      "heading": "### 8.2 登録ブロック",
+      "freeze": "FREEZE-T1.md",
+      "old_block_sha256": "5548e6cc2bec3c4d919887495d9ce0f96e8a98ca86bb4d66ec9f860a993afb41",
+      "new_block_sha256": "5548e6cc2bec3c4d919887495d9ce0f96e8a98ca86bb4d66ec9f860a993afb41",
+      "body_changed": false
+    },
+    {
+      "module": "t2",
+      "heading": "### 8.4 登録ブロック (T2)",
+      "freeze": "FREEZE-T2.md",
+      "old_block_sha256": "4e2bd088e3cadf4ad7d4a2f74c7343143e646142b6bca35afa420f354b63ba8e",
+      "new_block_sha256": "e01b70c6cc381eea82d6663d6e252a8beb83b7ad2a406256b89cbbabbc12de86",
+      "body_changed": true
+    },
+    {
+      "module": "t3",
+      "heading": "### 8.6 登録ブロック (T3)",
+      "freeze": "FREEZE-T3.md",
+      "old_block_sha256": "bbbc0dd87eb7bb40c63eab063b102f6af13d468231bec58230e84103bf865cd2",
+      "new_block_sha256": "a8f9ad4919a8504cf12fdfc2418bd504a90eb5822e5c4becb2f48c10b353da0e",
+      "body_changed": true
+    },
+    {
+      "module": "t4",
+      "heading": "### 8.8 登録ブロック (T4)",
+      "freeze": "FREEZE-T4.md",
+      "old_block_sha256": "f839099f72800984d975a077d525ceb1af88308e58a535e9523507f7e5e94f3c",
+      "new_block_sha256": "3b76fb0edb1f46e90d20bbd431a614683ff80a706fec387a848330f01b2afb18",
+      "body_changed": true
+    },
+    {
+      "module": "rev1",
+      "heading": "### 8.10 登録ブロック (rev1)",
+      "freeze": "FREEZE-REV1.md",
+      "old_block_sha256": "b82fb1da12e61ce658f10fc2d500030f1770adaf9008455cd775fee0070eddde",
+      "new_block_sha256": "b82fb1da12e61ce658f10fc2d500030f1770adaf9008455cd775fee0070eddde",
+      "body_changed": false
+    },
+    {
+      "module": "t5",
+      "heading": "### 8.12 登録ブロック (T5)",
+      "freeze": "FREEZE-T5.md",
+      "old_block_sha256": "559b9d06735e7fed3275d0e91f28d1be15cab808ada4356d4a70f0c23153a0e3",
+      "new_block_sha256": "fbcaa9638834058ba6a209faa7e6def120ddd6c55e272615350507fce7f99b93",
+      "body_changed": true
+    },
+    {
+      "module": "t6",
+      "heading": "### 8.14 登録ブロック (rev2)",
+      "freeze": "FREEZE-T6.md",
+      "old_block_sha256": "8cf8396bf9ffeb8da36ba2395571fb4f3e98223a35cea68d26c44a2bd5fb51e8",
+      "new_block_sha256": "8cf8396bf9ffeb8da36ba2395571fb4f3e98223a35cea68d26c44a2bd5fb51e8",
+      "body_changed": false
+    }
+  ],
+  "analysis_files": [
+    {
+      "freeze": "FREEZE-REV1.md",
+      "version": "rev1-2026-12-17",
+      "old_path": "nichika/rev1.py",
+      "new_path": "closure_probe/rev1.py",
+      "old_sha256": "e8383ec5653f6c26861e6e99e83394d68edd2e62645f1ce37232af0974dd8294",
+      "new_sha256": "e8383ec5653f6c26861e6e99e83394d68edd2e62645f1ce37232af0974dd8294",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-REV1.md",
+      "version": "rev1-2026-12-17",
+      "old_path": "scripts/drive_rev1.py",
+      "new_path": "scripts/drive_rev1.py",
+      "old_sha256": "4e09353639fe9d16d46ca4d220ef738925254ccfe3cae49bb3406601131e2141",
+      "new_sha256": "39da3921259b06ed59b4b6c8a238456d17c64925ff2874b47bbea062dcf1ef07",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-REV1.md",
+      "version": "rev1-2026-12-17",
+      "old_path": "tests/test_rev1.py",
+      "new_path": "tests/test_rev1.py",
+      "old_sha256": "56fc58581b42ad9ea8f0610835b96c007026a034deea315ac583c98c2c3c4699",
+      "new_sha256": "b6aca477843df6067b5cd9ae897ae684177ce9b5851e17de0b23f3934cfdbcb2",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-REV1.md",
+      "version": "rev1-2026-12-17",
+      "old_path": "theory/rev1_check.py",
+      "new_path": "theory/rev1_check.py",
+      "old_sha256": "cad97e64def183e204a3ac53ecaeebfea64ee4ad7992f3952b75416b77f23a9e",
+      "new_sha256": "267330da1232a1e7a304874edcaed1c7a3cf07f788b02235f70a4f03bb7e211f",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T1.md",
+      "version": "t1-runner-2026-12-14",
+      "old_path": "nichika/t1.py",
+      "new_path": "closure_probe/t1.py",
+      "old_sha256": "1e8bc02612ffb8e5de93b34d99f0cc83fd1b42229d37768af9e73e4aadafcd1a",
+      "new_sha256": "3ac87e907d288dffaf0d5f4cf7f8f9f054081e6af9adabfe97189484e010d5d3",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T1.md",
+      "version": "t1-runner-2026-12-14",
+      "old_path": "scripts/drive_t1.py",
+      "new_path": "scripts/drive_t1.py",
+      "old_sha256": "5057a583234fd3616fde5941e6b0fcc867329f0ad668810759c3f6e2fb6a38b5",
+      "new_sha256": "7d7f4407b1aa04647bd287b1baa97fa213bb9297047d64baa3a99d1b41565012",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T2.md",
+      "version": "t2-2026-12-14",
+      "old_path": "nichika/t2.py",
+      "new_path": "closure_probe/t2.py",
+      "old_sha256": "7f6f01a43d68eec9e8512fb943d48c17996519920804826239132ef29d89c37f",
+      "new_sha256": "fa17a53c6f83e9008a8544045afdf4df066a1a7f2c45d07a979d0b32f7dffb18",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T2.md",
+      "version": "t2-2026-12-14",
+      "old_path": "scripts/drive_t2.py",
+      "new_path": "scripts/drive_t2.py",
+      "old_sha256": "f07d449c761d33fae8475a3bc42712b1a3e25930b3a0b034054afff154f92272",
+      "new_sha256": "fdfb883ee1ae824e8e2b1e777da34fd6ca17d92f16dedba88f82f2e224a8e239",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T2.md",
+      "version": "t2-2026-12-14",
+      "old_path": "tests/test_t2.py",
+      "new_path": "tests/test_t2.py",
+      "old_sha256": "727fb5c2f1e0cd46667c31912e40cb6a7565db2c7a3abdfdb85eef06268e4158",
+      "new_sha256": "ce94395fa81005e78068d4d5e165525fa5ec3c0193a49e82a9b38d63abf7dd29",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T3.md",
+      "version": "t3-2026-12-14",
+      "old_path": "nichika/t3.py",
+      "new_path": "closure_probe/t3.py",
+      "old_sha256": "4f3955679cb09206e2e500650fecb8680e134daf0792bde92ee51cc7b159fe87",
+      "new_sha256": "8ef214589246081cf0bd21c8ec2cdd9ed34e4d52c49a7d4d67ac0c1dde9fcc84",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T3.md",
+      "version": "t3-2026-12-14",
+      "old_path": "scripts/drive_t3.py",
+      "new_path": "scripts/drive_t3.py",
+      "old_sha256": "002800de771b6702a97e20287750f7ade4769219c950da7ec64c78152ec5166d",
+      "new_sha256": "8a6321fd816da1bdb2a043d9c77f8732a3bca92527fed7416f4815f2fb97cf19",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T3.md",
+      "version": "t3-2026-12-14",
+      "old_path": "tests/test_t3.py",
+      "new_path": "tests/test_t3.py",
+      "old_sha256": "73ca849bebbd081d5c470f6dd4690c9f5e4ff81cf84f9bacc1f3ba9aeda3292b",
+      "new_sha256": "e885ed2d56a094ce288e593b934967be254444570071fa1c84d7e2b8663645a3",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T4.md",
+      "version": "t4-2026-12-16",
+      "old_path": "nichika/t4.py",
+      "new_path": "closure_probe/t4.py",
+      "old_sha256": "9122a3a03c5d2c6ebac7edd50ecc610d7d8fbfc69d3cc006f632f001d525b120",
+      "new_sha256": "f3ce152d19794f9ed9a0b86120294f7b879fec66974eab0925cb9cc7c193911d",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T4.md",
+      "version": "t4-2026-12-16",
+      "old_path": "scripts/drive_t4.py",
+      "new_path": "scripts/drive_t4.py",
+      "old_sha256": "df74e97eb11256227a3c8100f173fa418d3997e54a4dadcba843e29809f4e983",
+      "new_sha256": "1becbbe9fe4fc4dff4d5887a2fdbb0cc1de7c03289c87934b6aff5afeb564ade",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T4.md",
+      "version": "t4-2026-12-16",
+      "old_path": "tests/test_t4.py",
+      "new_path": "tests/test_t4.py",
+      "old_sha256": "babe42f507eba34c0cab67fcfcdef74d445b86c977bfc81c1ac1a5f492d19786",
+      "new_sha256": "ac8eec74fe7344327df08efed960f96b45b3fc9415ce1c505f8cf48dfbfbe72e",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T5.md",
+      "version": "t5-2026-12-18",
+      "old_path": "nichika/t5.py",
+      "new_path": "closure_probe/t5.py",
+      "old_sha256": "57b04d29937f3ed59ca7ac1579275eb9b998789ff76f4126b9c509e0ed00a0e3",
+      "new_sha256": "62c4b6845c59c550c23c1e8a53c6f8c358a34388abdbb2d585eba977c257c9ce",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T5.md",
+      "version": "t5-2026-12-18",
+      "old_path": "scripts/drive_t5.py",
+      "new_path": "scripts/drive_t5.py",
+      "old_sha256": "02a100a56117f008a32af46ffe74c161f1b2ce49f7a9430dc27b2faa94067548",
+      "new_sha256": "f351818791468940793113b2398bfda89a6c2c46552edfcb0df3d2c4c95878fb",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T5.md",
+      "version": "t5-2026-12-18",
+      "old_path": "tests/test_t5.py",
+      "new_path": "tests/test_t5.py",
+      "old_sha256": "002d3374f3989fc32f06bf5eb3644fdb554fd1b5e0bb81ecdb469c06c8af903d",
+      "new_sha256": "002d3374f3989fc32f06bf5eb3644fdb554fd1b5e0bb81ecdb469c06c8af903d",
+      "changed": false,
+      "seal_action": "preserved_frozen_hash_per_existing_addendum"
+    },
+    {
+      "freeze": "FREEZE-T5.md",
+      "version": "t5-2026-12-18",
+      "old_path": "theory/t5_check.py",
+      "new_path": "theory/t5_check.py",
+      "old_sha256": "10271503f958621ad14f3bb73d9220a4cee5ce71eb4988e0d05b06e599c91d1e",
+      "new_sha256": "9e572141cfcd86187639e1750f6a4a2e18cbfa04d157399193f755d87a801b9f",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T6.md",
+      "version": "t6-2026-12-18",
+      "old_path": "nichika/t6.py",
+      "new_path": "closure_probe/t6.py",
+      "old_sha256": "20fa6be43dd366053c34c59da263cca4571cabe38e3744997e865f709790864f",
+      "new_sha256": "20fa6be43dd366053c34c59da263cca4571cabe38e3744997e865f709790864f",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T6.md",
+      "version": "t6-2026-12-18",
+      "old_path": "scripts/drive_t6.py",
+      "new_path": "scripts/drive_t6.py",
+      "old_sha256": "8ae60d60cced7cdb256f89292babd69aacda28f99d51af5f65c76de17741391d",
+      "new_sha256": "5ef4c8b22fd21e8ea803851b727a636f19018d0a40e5dfec3663915272677c32",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T6.md",
+      "version": "t6-2026-12-18",
+      "old_path": "tests/test_t6.py",
+      "new_path": "tests/test_t6.py",
+      "old_sha256": "6d417a43e7c65adfeebefc89d6db55393ba84f0542da0940aeb3ca4d360ecbbd",
+      "new_sha256": "0933f0fc1660446b687f221f61cf08bb1125d4c69db5629513ecafaba578ec6e",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE-T6.md",
+      "version": "t6-2026-12-18",
+      "old_path": "theory/t6_check.py",
+      "new_path": "theory/t6_check.py",
+      "old_sha256": "0de381c7075a105ae96362d4bbdfe22ce435391d4fa7b461dd95aa14aced63c8",
+      "new_sha256": "c4bb550e9fa8ebb73d86a1f6b641e4b868f7ad2341246218e4dcd54ddc73a43e",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/__init__.py",
+      "new_path": "closure_probe/__init__.py",
+      "old_sha256": "3fdd69cec394581802fb2127b1c0ee4de5be1ef63409efad5b9b3950b2e7caf3",
+      "new_sha256": "c7006276e5209e085e23a5627d9651437d7c88c86e789e17ac81ba0ac2a903e8",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/__main__.py",
+      "new_path": "closure_probe/__main__.py",
+      "old_sha256": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+      "new_sha256": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/capacity.py",
+      "new_path": "closure_probe/capacity.py",
+      "old_sha256": "dedf3889301d7e028cfa51eaaa0ba3e84d367854b54970e38091ea31bdae6268",
+      "new_sha256": "dedf3889301d7e028cfa51eaaa0ba3e84d367854b54970e38091ea31bdae6268",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/cli.py",
+      "new_path": "closure_probe/cli.py",
+      "old_sha256": "80424c9b9fa9f046807d3c7b70a2588c853642c84469694d5e48be2f892a2075",
+      "new_sha256": "e7b228cab048433019ca7a832fcc3095f85156dd583c8af6a1dab79c52b7321e",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/m1c.py",
+      "new_path": "closure_probe/m1c.py",
+      "old_sha256": "50cb4995c6c9936498098606ad02427a6516376ae24af5964caf8fa00eb27bbd",
+      "new_sha256": "50cb4995c6c9936498098606ad02427a6516376ae24af5964caf8fa00eb27bbd",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/m1d.py",
+      "new_path": "closure_probe/m1d.py",
+      "old_sha256": "36c5d815b63ddc88a847fe2618667aceb1eb95f6979f4fcc29b5d827ff4a024e",
+      "new_sha256": "36c5d815b63ddc88a847fe2618667aceb1eb95f6979f4fcc29b5d827ff4a024e",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/m1e.py",
+      "new_path": "closure_probe/m1e.py",
+      "old_sha256": "483b1c470b7f0981f9f2445b8ed1bf11406e357cf64c2b95c4144da86f4a650e",
+      "new_sha256": "483b1c470b7f0981f9f2445b8ed1bf11406e357cf64c2b95c4144da86f4a650e",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/m1f.py",
+      "new_path": "closure_probe/m1f.py",
+      "old_sha256": "ed1109aa23c34944266816442824cd7e0e08564761c8363c0c64f994932a4acb",
+      "new_sha256": "ed1109aa23c34944266816442824cd7e0e08564761c8363c0c64f994932a4acb",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/m1g.py",
+      "new_path": "closure_probe/m1g.py",
+      "old_sha256": "1491b46296a9ca76f938612bf1d031e9b95c2fdb27ead5bc2e08c3bc5a323ae9",
+      "new_sha256": "f65468e2a656384d3a4a5f332e0ddfb28a8e74f7f3fd30c42d9977d1bd78d9e3",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/m1h.py",
+      "new_path": "closure_probe/m1h.py",
+      "old_sha256": "a4d0e27ae5bcb4a9e743a675e433cd39e2879380102a2166942248ba46aae50e",
+      "new_sha256": "a4d0e27ae5bcb4a9e743a675e433cd39e2879380102a2166942248ba46aae50e",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/m2.py",
+      "new_path": "closure_probe/m2.py",
+      "old_sha256": "821ee911bf61976d4733ec59211c5eb0ec2a9e66408f9ae57dff550d5a35592f",
+      "new_sha256": "821ee911bf61976d4733ec59211c5eb0ec2a9e66408f9ae57dff550d5a35592f",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/measure.py",
+      "new_path": "closure_probe/measure.py",
+      "old_sha256": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
+      "new_sha256": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/quat.py",
+      "new_path": "closure_probe/quat.py",
+      "old_sha256": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
+      "new_sha256": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/rungs.py",
+      "new_path": "closure_probe/rungs.py",
+      "old_sha256": "8fc53ee89cbb23ddb6858ac69e8d53dfcdf3e69e24cfa930474093889698fa2c",
+      "new_sha256": "209d8dbbfb81fa17dac15f32d3119ae1a7f9d4d35d7dfcd961ded2f7a92f3595",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/stats.py",
+      "new_path": "closure_probe/stats.py",
+      "old_sha256": "5acc0b9a19f982a124276e7ae3c4dd9d1c4e351ecc34aa4a3c357b22c6fd10ee",
+      "new_sha256": "5acc0b9a19f982a124276e7ae3c4dd9d1c4e351ecc34aa4a3c357b22c6fd10ee",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/subjects.py",
+      "new_path": "closure_probe/subjects.py",
+      "old_sha256": "2b8a2ebe3eb2784bb5dc5f358925d32e7fa204dcf7a95e6058e61bb1d5113099",
+      "new_sha256": "2b8a2ebe3eb2784bb5dc5f358925d32e7fa204dcf7a95e6058e61bb1d5113099",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m1c-2026-12-03",
+      "old_path": "nichika/verdict.py",
+      "new_path": "closure_probe/verdict.py",
+      "old_sha256": "9e5a22202b6b55e5e07694ee12487a06e0eef59211262e87a50b9aaeb9f15317",
+      "new_sha256": "9e5a22202b6b55e5e07694ee12487a06e0eef59211262e87a50b9aaeb9f15317",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m2r-runner-2026-12-06",
+      "old_path": "nichika/m2r.py",
+      "new_path": "closure_probe/m2r.py",
+      "old_sha256": "211bbde2e58ad0dff3ac83b3c7be15088ebd744f4ee9245e65b7b517cdc21361",
+      "new_sha256": "211bbde2e58ad0dff3ac83b3c7be15088ebd744f4ee9245e65b7b517cdc21361",
+      "changed": true
+    },
+    {
+      "freeze": "FREEZE.md",
+      "version": "m2r2-runner-2026-12-14",
+      "old_path": "nichika/m2r2.py",
+      "new_path": "closure_probe/m2r2.py",
+      "old_sha256": "98400b86fbfbea792c67c06bc3e29bb5c4dd3b6a471702a6b7210e2f318a248e",
+      "new_sha256": "89be204b5589372786b59b726f548fcca1843ed98cbc2374a720dacae16e06fa",
+      "changed": true
+    }
+  ],
+  "replaced_files": [
+    {
+      "freeze": "FREEZE-T5.md",
+      "path": "tests/test_t5.py",
+      "frozen_sha256": "002d3374f3989fc32f06bf5eb3644fdb554fd1b5e0bb81ecdb469c06c8af903d",
+      "old_current_sha256": "1b0e47c5eeba233fc78b77dc5261177aad87f8744e79fd3acdb9de88838b265c",
+      "new_current_sha256": "636f001c584d8ac3e25015463972ea7b2c32b0938f2a6dd233202b9a8df2ca42",
+      "seal_action": "updated_current_hash_only"
+    }
+  ]
+}

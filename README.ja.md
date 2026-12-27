@@ -1,6 +1,6 @@
-# Nichika
+# Closure Probe
 
-[![lean](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml)
+[![lean](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml)
 
 [English](README.md) | 日本語
 
@@ -27,16 +27,18 @@ Cのうち、出力を補正すれば規則に従うものをBと呼びます。
 Python 3.10以上と、g++などのC++コンパイラーが必要です。
 
 ```sh
-pip install git+https://github.com/sh-sunfaded/nichika
-nichika demo
+pip install git+https://github.com/sh-sunfaded/closure-probe
+closure-probe demo
 ```
 
-`nichika demo` は、規則に従う例と従わない例、学習済みの小さなネットワークを測って比べます。
+改名後の(closure-scorer)は2026-12-27時点で(PyPI)未公開です。上の導入命令は、別工程の公開後に使えます。経緯は[改名・再封印の記録](RENAME-RESEAL-2026-12-27.md)にあります。
+
+`closure-probe demo` は、規則に従う例と従わない例、学習済みの小さなネットワークを測って比べます。
 
 ## 使い方
 
 ```python
-from nichika import MLPSubject, classify, measure
+from closure_probe import MLPSubject, classify, measure
 
 subject = MLPSubject([8, 24, 24, 4], seed=42)
 subject.train(steps=1200, batch=16, lr=0.05, seed=43)
@@ -51,6 +53,7 @@ print(classify(profile))
 
 - [測定の詳細](docs/measurements.ja.md): 指標の定義と、各実験の実行方法
 - [研究記録の索引](docs/research-records.ja.md): 凍結基準・作業指示書・報告書・結果ディレクトリの案内
+- [改名・再封印の記録](RENAME-RESEAL-2026-12-27.md): 識別子の対応・登録hash・検証範囲
 - [FREEZE.md](FREEZE.md): 実験の前に固定した判定基準
 - [REPORT-LEAN.md](REPORT-LEAN.md): 信頼の運搬の理論(THEORY-TRUST.md)の導出を Lean 4 で証明した報告
 

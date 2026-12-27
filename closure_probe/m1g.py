@@ -221,7 +221,7 @@ def run_m1g_point(
 ) -> dict:
     """1格子点(1タスク)の漸近容量曲線。戻り値はJSON直書きの辞書。
 
-    (use_scorer)は高段の評価を(nichika-scorer)へ委ねる(決定20、(bit)同一)。既定は(python)正本。
+    (use_scorer)は高段の評価を(closure-scorer)へ委ねる(決定20、(bit)同一)。既定は(python)正本。
     """
     q = task_q(task)
     subject = train_grid_subject(point, task, steps=steps)

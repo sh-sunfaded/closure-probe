@@ -1,9 +1,9 @@
 """測定本体のオラクル検査。自明コサイクルの罠の回帰試験を含む。"""
 import unittest
 
-from nichika.measure import measure
-from nichika.subjects import ConstantSubject, ExactProductSubject, MLPSubject
-from nichika.quat import perturb, qdist, qinv, qmul, rand_unit_q
+from closure_probe.measure import measure
+from closure_probe.subjects import ConstantSubject, ExactProductSubject, MLPSubject
+from closure_probe.quat import perturb, qdist, qinv, qmul, rand_unit_q
 import math
 import random
 

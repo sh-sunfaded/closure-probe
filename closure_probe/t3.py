@@ -130,7 +130,7 @@ def prior_intervals(root: str = ROOT) -> list:
 
 # ---- 登録値の写し(THEORY-TRUST.md 第8.6節、封印コミットのあとに書き写した値。実測の前に凍結する) ----
 REGISTRATION = {"document": "THEORY-TRUST.md", "section": "8.6", "commit": "24e94c8beb95b2683679f321fec801a041bfc899",
-                "block_sha256": "bbbc0dd87eb7bb40c63eab063b102f6af13d468231bec58230e84103bf865cd2",
+                "block_sha256": "a8f9ad4919a8504cf12fdfc2418bd504a90eb5822e5c4becb2f48c10b353da0e",
                 "file_sha256_at_seal": "35ed744152ed2f4fe87e97807dce75e488fe6327a05dedaa95f8d8d2f10e6764"}
 SELECTION = (
     {"point": "V1", "subject": "both3x_k69", "source": "t3-results/search", "rung": "affine20", "lam": 0.0,

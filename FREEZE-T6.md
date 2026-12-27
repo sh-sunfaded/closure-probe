@@ -899,7 +899,7 @@
    0.4
   ],
   "boot_b": 2000,
-  "acceptor": "nichika.verdict.classify (block 1)",
+  "acceptor": "closure_probe.verdict.classify (block 1)",
   "bench": "blocks 8 and 9 (M2)",
   "arm": "(kappa) ペア19組の、kappa なしと kappa 付きの両腕(同一の提案乱数種)",
   "training": "登録表の被験体を部品と同じ乱数種・学習長で学習し直す。新規学習はしない"
@@ -915,10 +915,10 @@
  "controls_rule": "対照(陽性 500/500 受理、陰性 0/500 受理)が完全分離しなければ判定を出さない",
  "judgement_once": "判定は (kappa) ペア19組の両腕の実測がそろった時点で1回だけ行う。途中の集計で判定しない",
  "analysis_files": {
-  "nichika/t6.py": "20fa6be43dd366053c34c59da263cca4571cabe38e3744997e865f709790864f",
-  "scripts/drive_t6.py": "8ae60d60cced7cdb256f89292babd69aacda28f99d51af5f65c76de17741391d",
-  "tests/test_t6.py": "6d417a43e7c65adfeebefc89d6db55393ba84f0542da0940aeb3ca4d360ecbbd",
-  "theory/t6_check.py": "0de381c7075a105ae96362d4bbdfe22ce435391d4fa7b461dd95aa14aced63c8"
+  "closure_probe/t6.py": "20fa6be43dd366053c34c59da263cca4571cabe38e3744997e865f709790864f",
+  "scripts/drive_t6.py": "5ef4c8b22fd21e8ea803851b727a636f19018d0a40e5dfec3663915272677c32",
+  "tests/test_t6.py": "0933f0fc1660446b687f221f61cf08bb1125d4c69db5629513ecafaba578ec6e",
+  "theory/t6_check.py": "c4bb550e9fa8ebb73d86a1f6b641e4b868f7ad2341246218e4dcd54ddc73a43e"
  }
 }
 ```
@@ -930,4 +930,4 @@ python3 -m unittest tests.test_t6 -v
 python3 theory/t6_check.py
 ```
 
-(tests/test_t6.py) は、上のブロックの (analysis_files) のハッシュ、(nichika/t6.py) の定数と登録表、`plan()` の出力が上のブロックと同じであること(浮動小数だけ相対 1e-12 の幅を許す)、第8.14節の登録ブロックの (SHA-256) と表、第8.2〜8.12節の登録ブロックが変わっていないこと、対象が rev1 の残り12被験体と母集団の外の7被験体で (T5) の組・遠方増点と重ならないこと、乱数種の帯が重ならないこと、判定規則と報告用の分け方を確かめる。(theory/t6_check.py) は (nichika) の部品を使わずに、第8.14節の登録ブロックと実測の部品だけから (P14) と報告用の分け方を再計算する。
+(tests/test_t6.py) は、上のブロックの (analysis_files) のハッシュ、(closure_probe/t6.py) の定数と登録表、`plan()` の出力が上のブロックと同じであること(浮動小数だけ相対 1e-12 の幅を許す)、第8.14節の登録ブロックの (SHA-256) と表、第8.2〜8.12節の登録ブロックが変わっていないこと、対象が rev1 の残り12被験体と母集団の外の7被験体で (T5) の組・遠方増点と重ならないこと、乱数種の帯が重ならないこと、判定規則と報告用の分け方を確かめる。(theory/t6_check.py) は (closure_probe) の部品を使わずに、第8.14節の登録ブロックと実測の部品だけから (P14) と報告用の分け方を再計算する。

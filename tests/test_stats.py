@@ -2,9 +2,9 @@
 import math
 import unittest
 
-from nichika.measure import measure_full
-from nichika.stats import bootstrap_ci, dist_med, energy_distance
-from nichika.subjects import ExactProductSubject, MLPSubject
+from closure_probe.measure import measure_full
+from closure_probe.stats import bootstrap_ci, dist_med, energy_distance
+from closure_probe.subjects import ExactProductSubject, MLPSubject
 
 
 class TestEnergyDistance(unittest.TestCase):

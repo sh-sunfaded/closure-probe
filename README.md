@@ -1,6 +1,6 @@
-# Nichika
+# Closure Probe
 
-[![lean](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml)
+[![lean](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml)
 
 English | [日本語](README.ja.md)
 
@@ -27,16 +27,18 @@ A C result that follows the rules once its output is corrected is called B. `cla
 You need Python 3.10 or later and a C++ compiler such as g++.
 
 ```sh
-pip install git+https://github.com/sh-sunfaded/nichika
-nichika demo
+pip install git+https://github.com/sh-sunfaded/closure-probe
+closure-probe demo
 ```
 
-`nichika demo` measures and compares examples that follow the rules, examples that do not, and a small trained network.
+The renamed `closure-scorer` dependency is not yet published on PyPI as of 2026-12-27. This installation command works only after that separate publication step. See the [rename and reseal record](RENAME-RESEAL-2026-12-27.md).
+
+`closure-probe demo` measures and compares examples that follow the rules, examples that do not, and a small trained network.
 
 ## Usage
 
 ```python
-from nichika import MLPSubject, classify, measure
+from closure_probe import MLPSubject, classify, measure
 
 subject = MLPSubject([8, 24, 24, 4], seed=42)
 subject.train(steps=1200, batch=16, lr=0.05, seed=43)
@@ -51,6 +53,7 @@ To measure your own network, pass a function of the form above instead of `subje
 
 - [Measurement details](docs/measurements.md): metric definitions and how to run each experiment
 - [Research record index](docs/research-records.md): frozen criteria, task orders, reports, and result directories
+- [Rename and reseal record](RENAME-RESEAL-2026-12-27.md): identifier mapping, registration hashes, and verification limits
 - [FREEZE.md](FREEZE.md): criteria fixed before the experiments (Japanese)
 - [REPORT-LEAN.md](REPORT-LEAN.md): Lean 4 proofs of the derivations in the trust-transport theory (THEORY-TRUST.md) (Japanese)
 

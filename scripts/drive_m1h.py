@@ -7,7 +7,7 @@
 各部品は凍結乱数列で完全決定論なので、部品単位で切れ目から再開できる
 (結果ファイルが既にある部品は --force なしでは再実行しない)。
 
-使い方(repo根から。nichika-scorerが前提):
+使い方(repo根から。closure-scorerが前提):
     python3 scripts/drive_m1h.py status
     python3 scripts/drive_m1h.py run --point current --task product
     python3 scripts/drive_m1h.py run --all            # 未完了部品を順に実行
@@ -28,7 +28,7 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from nichika import m1g, m1h
+from closure_probe import m1g, m1h
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 RESULTS_DIR = os.path.join(ROOT, "m1h-results")
@@ -201,7 +201,7 @@ def main(argv=None) -> int:
     parser.add_argument("--task", choices=TASKS, help="run: 標準タスク")
     parser.add_argument("--smoke", action="store_true", help="run: 縮小プロトコルで配管確認(組立には使えない)")
     parser.add_argument("--force", action="store_true", help="run: 結果ファイルがあっても再実行")
-    parser.add_argument("--scorer", action="store_true", help="run: 高段の評価を(nichika-scorer)(C++)へ委ねる((bit)同一、既定は(python)正本)")
+    parser.add_argument("--scorer", action="store_true", help="run: 高段の評価を(closure-scorer)(C++)へ委ねる((bit)同一、既定は(python)正本)")
     parser.add_argument("--jobs", type=int, default=1, help="run --all: 部品を並列に走らせるプロセス数(既定1)")
     args = parser.parse_args(argv)
     if args.jobs < 1:
