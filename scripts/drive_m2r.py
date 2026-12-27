@@ -8,10 +8,10 @@
 - assemble: 本測定の全部品から m2r-results/m2r-report.json を組立てる。
 
 各部品は凍結乱数列で完全決定論なので、切れ目から再開できる(結果ファイルがあれば --force なしでは再実行しない)。
-スモーク部品(--smoke)は組立を拒否する。(--scorer)は焼きなまし(ladder)の評価を(nichika-scorer)へ委ねる
+スモーク部品(--smoke)は組立を拒否する。(--scorer)は焼きなまし(ladder)の評価を(closure-scorer)へ委ねる
 ((bit)同一、補間段は(python)正本)。本測定は焼きなましを走らせないので経路は結果に関与しない(記録のみ)。
 
-使い方(repo根から。nichika-scorerが前提):
+使い方(repo根から。closure-scorerが前提):
     python3 scripts/drive_m2r.py status
     python3 scripts/drive_m2r.py screen --all --jobs 4
     python3 scripts/drive_m2r.py ladder --point both2x_s9600 --scorer
@@ -28,7 +28,7 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from nichika import m2r
+from closure_probe import m2r
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 RESULTS_DIR = os.path.join(ROOT, m2r.RESULTS)
@@ -88,7 +88,7 @@ def run_part(command: str, key: str, *, smoke: bool = False, force: bool = False
 
 
 def m2r_ladder_rungs():
-    from nichika.m1h import FULL_RUNGS
+    from closure_probe.m1h import FULL_RUNGS
 
     return FULL_RUNGS
 
@@ -204,7 +204,7 @@ def main(argv=None) -> int:
     parser.add_argument("--point", help="部品のキー(screen/ladderは候補構成、runは本測定の被験体か対照)")
     parser.add_argument("--smoke", action="store_true", help="縮小プロトコルで配管確認(組立には使えない)")
     parser.add_argument("--force", action="store_true", help="結果ファイルがあっても再実行")
-    parser.add_argument("--scorer", action="store_true", help="ladder: 焼きなましの評価を(nichika-scorer)へ委ねる。run: 受付のみ")
+    parser.add_argument("--scorer", action="store_true", help="ladder: 焼きなましの評価を(closure-scorer)へ委ねる。run: 受付のみ")
     parser.add_argument("--jobs", type=int, default=1, help="--all: 部品を並列に走らせるプロセス数(既定1)")
     args = parser.parse_args(argv)
     if args.jobs < 1:

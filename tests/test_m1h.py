@@ -5,9 +5,9 @@ import os
 import random
 import unittest
 
-from nichika import m1g, m1h
-from nichika.quat import normalize
-from nichika.rungs import (
+from closure_probe import m1g, m1h
+from closure_probe.quat import normalize
+from closure_probe.rungs import (
     M1H_FREE_PREFIX,
     M1H_RUNGS,
     PARAMS_BY_RUNG,
@@ -61,7 +61,7 @@ class TestInterpolationRungs(unittest.TestCase):
             self.assertLessEqual(PARAMS_BY_RUNG[rung], 16)
 
     def test_high_optimize_runs_on_interp_rungs(self):
-        from nichika.subjects import ExactProductSubject
+        from closure_probe.subjects import ExactProductSubject
 
         f = ExactProductSubject()
         cache = build_opt_cache(f, opt_n_x=3, opt_n_g=3, seed=7, mode="product")
@@ -232,7 +232,7 @@ class TestPreliminaryGolden(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("m1g_preflight", path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        from nichika.measure import DEFAULT_THETAS
+        from closure_probe.measure import DEFAULT_THETAS
 
         subject = mod.distorted_subject()
         cache = build_opt_cache(subject, thetas=DEFAULT_THETAS, opt_n_x=40, opt_n_g=30, seed=9800, mode="product")
