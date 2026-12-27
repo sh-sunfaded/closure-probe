@@ -111,7 +111,7 @@ lake exe cache get
 lake build
 ```
 
-(CI) の (lean) ワークフロー((.github/workflows/lean.yml)、2026-12-27 に追加)は、(lean/) が変わったときにこのビルドと公理の監査(標準の3つ以外の公理、(sorry) を含む、があれば失敗)を走らせる。
+(CI) の (lean) ワークフロー((.github/workflows/lean.yml)、2026-12-27 に追加)は、(lean/) が変わったときにこのビルドと公理の監査((Trustlean) の全モジュールの宣言が標準の3つ以外の公理((sorry) を含む)に依存していれば失敗)を走らせる。
 
 公理の確認には、次を書いたファイルを `lake env lean` で読む。
 
