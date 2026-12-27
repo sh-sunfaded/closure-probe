@@ -63,23 +63,23 @@ JSONブロックは tests/test_freeze.py が読み、SHA-256の再計算と定�
     "iters": 60
   },
   "analysis_files": {
-    "nichika/__init__.py": "3fdd69cec394581802fb2127b1c0ee4de5be1ef63409efad5b9b3950b2e7caf3",
-    "nichika/__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
-    "nichika/capacity.py": "dedf3889301d7e028cfa51eaaa0ba3e84d367854b54970e38091ea31bdae6268",
-    "nichika/cli.py": "80424c9b9fa9f046807d3c7b70a2588c853642c84469694d5e48be2f892a2075",
-    "nichika/m1c.py": "50cb4995c6c9936498098606ad02427a6516376ae24af5964caf8fa00eb27bbd",
-    "nichika/m1d.py": "36c5d815b63ddc88a847fe2618667aceb1eb95f6979f4fcc29b5d827ff4a024e",
-    "nichika/m1e.py": "483b1c470b7f0981f9f2445b8ed1bf11406e357cf64c2b95c4144da86f4a650e",
-    "nichika/m1f.py": "ed1109aa23c34944266816442824cd7e0e08564761c8363c0c64f994932a4acb",
-    "nichika/m1g.py": "1491b46296a9ca76f938612bf1d031e9b95c2fdb27ead5bc2e08c3bc5a323ae9",
-    "nichika/m1h.py": "a4d0e27ae5bcb4a9e743a675e433cd39e2879380102a2166942248ba46aae50e",
-    "nichika/m2.py": "821ee911bf61976d4733ec59211c5eb0ec2a9e66408f9ae57dff550d5a35592f",
-    "nichika/measure.py": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
-    "nichika/quat.py": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
-    "nichika/rungs.py": "8fc53ee89cbb23ddb6858ac69e8d53dfcdf3e69e24cfa930474093889698fa2c",
-    "nichika/stats.py": "5acc0b9a19f982a124276e7ae3c4dd9d1c4e351ecc34aa4a3c357b22c6fd10ee",
-    "nichika/subjects.py": "2b8a2ebe3eb2784bb5dc5f358925d32e7fa204dcf7a95e6058e61bb1d5113099",
-    "nichika/verdict.py": "9e5a22202b6b55e5e07694ee12487a06e0eef59211262e87a50b9aaeb9f15317"
+    "closure_probe/__init__.py": "c7006276e5209e085e23a5627d9651437d7c88c86e789e17ac81ba0ac2a903e8",
+    "closure_probe/__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+    "closure_probe/capacity.py": "dedf3889301d7e028cfa51eaaa0ba3e84d367854b54970e38091ea31bdae6268",
+    "closure_probe/cli.py": "e7b228cab048433019ca7a832fcc3095f85156dd583c8af6a1dab79c52b7321e",
+    "closure_probe/m1c.py": "50cb4995c6c9936498098606ad02427a6516376ae24af5964caf8fa00eb27bbd",
+    "closure_probe/m1d.py": "36c5d815b63ddc88a847fe2618667aceb1eb95f6979f4fcc29b5d827ff4a024e",
+    "closure_probe/m1e.py": "483b1c470b7f0981f9f2445b8ed1bf11406e357cf64c2b95c4144da86f4a650e",
+    "closure_probe/m1f.py": "ed1109aa23c34944266816442824cd7e0e08564761c8363c0c64f994932a4acb",
+    "closure_probe/m1g.py": "f65468e2a656384d3a4a5f332e0ddfb28a8e74f7f3fd30c42d9977d1bd78d9e3",
+    "closure_probe/m1h.py": "a4d0e27ae5bcb4a9e743a675e433cd39e2879380102a2166942248ba46aae50e",
+    "closure_probe/m2.py": "821ee911bf61976d4733ec59211c5eb0ec2a9e66408f9ae57dff550d5a35592f",
+    "closure_probe/measure.py": "e517314bacf7a4431a798fbc5b12eefe1544495d1ca23fea5868ce58d4fb4048",
+    "closure_probe/quat.py": "68998807afb5254ada3f7388d24f40cde66bbe720c6b343ab826bfee2823706a",
+    "closure_probe/rungs.py": "209d8dbbfb81fa17dac15f32d3119ae1a7f9d4d35d7dfcd961ded2f7a92f3595",
+    "closure_probe/stats.py": "5acc0b9a19f982a124276e7ae3c4dd9d1c4e351ecc34aa4a3c357b22c6fd10ee",
+    "closure_probe/subjects.py": "2b8a2ebe3eb2784bb5dc5f358925d32e7fa204dcf7a95e6058e61bb1d5113099",
+    "closure_probe/verdict.py": "9e5a22202b6b55e5e07694ee12487a06e0eef59211262e87a50b9aaeb9f15317"
   }
 }
 ```
@@ -374,7 +374,7 @@ tests/test_freeze.py が定数のコード突合を行う。
     "affine18": {"params": 18, "free": "先頭18成分(Aの全16とb0,b1)", "fixed": "同上"},
     "form": "normalize(A*u + b)、固定成分は恒等の値",
     "identity_init": "全自由成分を恒等の値で初期化(正確に恒等)。入れ子: linear12 < linear14 < linear16 < affine18 < affine20",
-    "scorer_note": "(nichika-scorer)は旧8段のみ対応。補間段は(--scorer)指定でも(python)正本で評価する(部品JSONの段別scoring_pathに記録)"
+    "scorer_note": "(closure-scorer)は旧8段のみ対応。補間段は(--scorer)指定でも(python)正本で評価する(部品JSONの段別scoring_pathに記録)"
   },
   "iters_by_rung": {
     "linear12": 400, "linear14": 400, "affine18": 400,
@@ -512,14 +512,14 @@ tests/test_freeze.py が定数のコード突合を行う。
 (M2)再照合(2026-12-06起票・仕様会議第5回・決定27〜30、実装と封印は2026-12-14)。修正定義(恒等段が非閉包の被験体
 のみ回復点を持つ)で新規被験体を探索し、回復点を持った被験体に(M2)と同一の受理率ベンチを当てる。受理器・
 提案の単位・標本規模・対照は(M2)と同一。被験体と(kappa)の段・(lambda)・提案の乱数種の基点・予備実測の値を
-本測定の前に封印する。nichika/m2r.py は本ブロックに新規採録(ブロック1は変更しない)。tests/test_freeze.py が突合する。
+本測定の前に封印する。closure_probe/m2r.py は本ブロックに新規採録(ブロック1は変更しない)。tests/test_freeze.py が突合する。
 
 ```json
 {
   "version": "m2r-runner-2026-12-06",
   "task": "product",
   "analysis_files": {
-    "nichika/m2r.py": "211bbde2e58ad0dff3ac83b3c7be15088ebd744f4ee9245e65b7b517cdc21361"
+    "closure_probe/m2r.py": "211bbde2e58ad0dff3ac83b3c7be15088ebd744f4ee9245e65b7b517cdc21361"
   },
   "modified_definition": {
     "rule": "回復点の成立条件に恒等段が非閉包(検定標本の一貫性の掃引角最大が閾値0.15超)を追加。閾値以下は回復点なし(決定27)",
@@ -885,19 +885,19 @@ tests/test_freeze.py が定数のコード突合を行う。
 
 ## 別凍結ブロック10(M2R再照合の2点目)
 
-(M2)再照合の判断ゲート(c)で本人が2点目の追加を選んだ件(2026-12-14)。ブロック9と nichika/m2r.py は変更せず、
+(M2)再照合の判断ゲート(c)で本人が2点目の追加を選んだ件(2026-12-14)。ブロック9と closure_probe/m2r.py は変更せず、
 追加探索(第4波、候補番号12〜19)と2点目の被験体・(kappa)の段・(lambda)・提案の乱数種の基点(ブロック9で予約した19000)・
 予備実測の値を本測定の前に封印する。受理器・提案の単位・標本規模・対照・区間の形式・主判定の規則はブロック9と同一で、
-主判定は1点目と2点目の両方に当てる。nichika/m2r2.py は本ブロックに新規採録。tests/test_freeze.py が突合する。
+主判定は1点目と2点目の両方に当てる。closure_probe/m2r2.py は本ブロックに新規採録。tests/test_freeze.py が突合する。
 
 ```json
 {
   "version": "m2r2-runner-2026-12-14",
   "task": "product",
   "analysis_files": {
-    "nichika/m2r2.py": "98400b86fbfbea792c67c06bc3e29bb5c4dd3b6a471702a6b7210e2f318a248e"
+    "closure_probe/m2r2.py": "89be204b5589372786b59b726f548fcca1843ed98cbc2374a720dacae16e06fa"
   },
-  "relation": "ブロック9(m2r-runner-2026-12-06)とnichika/m2r.pyは封印のまま変更しない。本ブロックは判断ゲート(c)で本人が2点目の追加を選んだ件の追加探索と2点目の凍結",
+  "relation": "ブロック9(m2r-runner-2026-12-06)とclosure_probe/m2r.pyは封印のまま変更しない。本ブロックは判断ゲート(c)で本人が2点目の追加を選んだ件の追加探索と2点目の凍結",
   "search": {
     "wave": "第4波(候補番号12〜19)",
     "candidates": [

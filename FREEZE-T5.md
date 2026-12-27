@@ -23,7 +23,7 @@
   "section": "8.12",
   "version": "theory-trust-t5-2026-12-17",
   "commit": "b1b781167607b1f10056ae10e16c2753dcbc61e2",
-  "block_sha256": "559b9d06735e7fed3275d0e91f28d1be15cab808ada4356d4a70f0c23153a0e3",
+  "block_sha256": "fbcaa9638834058ba6a209faa7e6def120ddd6c55e272615350507fce7f99b93",
   "file_sha256_at_seal": "b224ae9b321f287f875d87fe33cec3f0dc770fbbf225951303f7bdc3e54a4edf"
  },
  "fit": {
@@ -1154,7 +1154,7 @@
    0.4
   ],
   "boot_b": 2000,
-  "acceptor": "nichika.verdict.classify (block 1)",
+  "acceptor": "closure_probe.verdict.classify (block 1)",
   "bench": "blocks 8 and 9 (M2)",
   "arm": "(kappa) ペアは kappa なしと kappa 付きの両腕(同一の提案乱数種)。(V4) と遠方増点は kappa なしの腕だけ",
   "training": "登録表の被験体を部品と同じ乱数種・学習長で学習し直す。新規学習はしない"
@@ -1172,10 +1172,10 @@
  "controls_rule": "対照(陽性 500/500 受理、陰性 0/500 受理)が完全分離しなければ判定を出さない",
  "judgement_once": "判定は全点((kappa) ペア20組、(V4) 3帯、遠方増点8点)の実測がそろった時点で1回だけ行う。途中の集計で判定しない",
  "analysis_files": {
-  "nichika/t5.py": "57b04d29937f3ed59ca7ac1579275eb9b998789ff76f4126b9c509e0ed00a0e3",
-  "scripts/drive_t5.py": "02a100a56117f008a32af46ffe74c161f1b2ce49f7a9430dc27b2faa94067548",
+  "closure_probe/t5.py": "62c4b6845c59c550c23c1e8a53c6f8c358a34388abdbb2d585eba977c257c9ce",
+  "scripts/drive_t5.py": "f351818791468940793113b2398bfda89a6c2c46552edfcb0df3d2c4c95878fb",
   "tests/test_t5.py": "002d3374f3989fc32f06bf5eb3644fdb554fd1b5e0bb81ecdb469c06c8af903d",
-  "theory/t5_check.py": "10271503f958621ad14f3bb73d9220a4cee5ce71eb4988e0d05b06e599c91d1e"
+  "theory/t5_check.py": "9e572141cfcd86187639e1750f6a4a2e18cbfa04d157399193f755d87a801b9f"
  }
 }
 ```
@@ -1187,7 +1187,7 @@ python3 -m unittest tests.test_t5 -v
 python3 theory/t5_check.py
 ```
 
-(tests/test_t5.py) は、上のブロックの (analysis_files) のハッシュ、(nichika/t5.py) の定数と登録表、`plan()` の出力が上のブロックと同じであること、第8.12節の登録ブロックの (SHA-256)、第8.2節・第8.4節・第8.6節・第8.8節・第8.10節の登録ブロックが変わっていないこと、乱数種の帯が重ならないこと、判定規則を確かめる。(theory/t5_check.py) は (nichika) の部品を使わずに、第8.12節の登録ブロックと実測の部品だけから (P11)(P12)(P13) を再計算する。
+(tests/test_t5.py) は、上のブロックの (analysis_files) のハッシュ、(closure_probe/t5.py) の定数と登録表、`plan()` の出力が上のブロックと同じであること、第8.12節の登録ブロックの (SHA-256)、第8.2節・第8.4節・第8.6節・第8.8節・第8.10節の登録ブロックが変わっていないこと、乱数種の帯が重ならないこと、判定規則を確かめる。(theory/t5_check.py) は (closure_probe) の部品を使わずに、第8.12節の登録ブロックと実測の部品だけから (P11)(P12)(P13) を再計算する。
 
 ## 追記(2026-12-18、検査の修正)
 
@@ -1204,7 +1204,7 @@ python3 theory/t5_check.py
  "replaced_files": {
   "tests/test_t5.py": {
    "frozen": "002d3374f3989fc32f06bf5eb3644fdb554fd1b5e0bb81ecdb469c06c8af903d",
-   "current": "1b0e47c5eeba233fc78b77dc5261177aad87f8744e79fd3acdb9de88838b265c"
+   "current": "636f001c584d8ac3e25015463972ea7b2c32b0938f2a6dd233202b9a8df2ca42"
   }
  },
  "change": "plan() と凍結ブロックの比較で浮動小数に相対 1e-12 の幅を許す。ほかは完全一致"
