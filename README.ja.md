@@ -1,5 +1,7 @@
 # Nichika
 
+[![lean](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml)
+
 [English](README.md) | 日本語
 
 学習済みのニューラルネットワークが、「回転」の規則をどれだけ正しく身に付けたかを測るPythonの研究用ツールです。
