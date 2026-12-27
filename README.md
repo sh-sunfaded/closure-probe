@@ -1,8 +1,10 @@
-# Nichika
+# closure-probe
 
-[![lean](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml)
+[![lean](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml)
 
 English | [日本語](README.ja.md)
+
+The repository is named `closure-probe`. The Python package and CLI retain the name `nichika`.
 
 A Python research tool that measures how well a trained neural network has learned the rules of rotation.
 
@@ -27,7 +29,7 @@ A C result that follows the rules once its output is corrected is called B. `cla
 You need Python 3.10 or later and a C++ compiler such as g++.
 
 ```sh
-pip install git+https://github.com/sh-sunfaded/nichika
+pip install git+https://github.com/sh-sunfaded/closure-probe
 nichika demo
 ```
 
