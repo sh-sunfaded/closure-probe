@@ -16,7 +16,7 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from nichika import t6
+from closure_probe import t6
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 RESULTS_DIR = os.path.join(ROOT, t6.RESULTS)
@@ -59,7 +59,7 @@ def targets() -> int:
 
 def preflight(key: str) -> str:
     """恒等段の照合だけ(学習し直して M を比べる。受理数は測らない)。"""
-    from nichika import m2
+    from closure_probe import m2
 
     row = t6._row(key, ROOT)
     subject = t6.t4.train_subject(row["train"])

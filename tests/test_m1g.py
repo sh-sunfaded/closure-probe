@@ -1,8 +1,8 @@
 """M1-g容量の漸近形ランナーの検査(仕様会議第2回・設計書1.24採決)。"""
 import unittest
 
-from nichika import m1f, m1g
-from nichika.rungs import M1G_RUNGS, RUNGS
+from closure_probe import m1f, m1g
+from closure_probe.rungs import M1G_RUNGS, RUNGS
 
 
 class TestConstants(unittest.TestCase):
