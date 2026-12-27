@@ -201,10 +201,10 @@ def fisher(rho, n):
 
 def remaining_pairs():
     """rev1 の32被験体のうち (T5) で (kappa) ペアに使わなかった12被験体(段の選び方は t5.pair_stage と同じ規則)。
-    nichika パッケージを読むので nichika-scorer(またはその置き換え)が要る。読めなければ None。"""
+    closure_probe パッケージを読むので closure-scorer(またはその置き換え)が要る。読めなければ None。"""
     try:
         sys.path.insert(0, ROOT)
-        from nichika import t5  # noqa: E402
+        from closure_probe import t5  # noqa: E402
     except Exception as e:  # pragma: no cover
         return {"error": f"{type(e).__name__}: {e}"}
     used = {x["subject"] for x in t5_pairs()}

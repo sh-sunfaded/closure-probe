@@ -22,7 +22,7 @@
   "document": "THEORY-TRUST.md",
   "section": "8.8",
   "commit": "628e3fccbd3260c87b398b6653a3818adc25bcfe",
-  "block_sha256": "f839099f72800984d975a077d525ceb1af88308e58a535e9523507f7e5e94f3c",
+  "block_sha256": "3b76fb0edb1f46e90d20bbd431a614683ff80a706fec387a848330f01b2afb18",
   "file_sha256_at_seal": "75ff8e5b017f4496e7b52de2f1fabc510395095817ac790f26b82387617a893f"
  },
  "selection": [
@@ -637,7 +637,7 @@
    0.4
   ],
   "boot_b": 2000,
-  "acceptor": "nichika.verdict.classify (block 1)",
+  "acceptor": "closure_probe.verdict.classify (block 1)",
   "bench": "blocks 8 and 9"
  },
  "p7_expected": 7.9505,
@@ -646,9 +646,9 @@
  "controls_rule": "対照(陽性 500/500 受理、陰性 0/500 受理)が完全分離しなければ判定を出さない(TASK-T4.md 第9節(d))",
  "sigma_test": "積率(sd、n-1で割る)の(sigma)当てはめ値との比較: (n-1)sd^2/sigma^2 を自由度n-1のカイ二乗分布の上側で検定(片側、有意水準0.05、TASK-T4.md 第3.1節の p=0.002 と同じ計算)。報告専用で、(sigma)の再推定値は採用しない",
  "analysis_files": {
-  "nichika/t4.py": "9122a3a03c5d2c6ebac7edd50ecc610d7d8fbfc69d3cc006f632f001d525b120",
-  "scripts/drive_t4.py": "df74e97eb11256227a3c8100f173fa418d3997e54a4dadcba843e29809f4e983",
-  "tests/test_t4.py": "babe42f507eba34c0cab67fcfcdef74d445b86c977bfc81c1ac1a5f492d19786"
+  "closure_probe/t4.py": "f3ce152d19794f9ed9a0b86120294f7b879fec66974eab0925cb9cc7c193911d",
+  "scripts/drive_t4.py": "1becbbe9fe4fc4dff4d5887a2fdbb0cc1de7c03289c87934b6aff5afeb564ade",
+  "tests/test_t4.py": "ac8eec74fe7344327df08efed960f96b45b3fc9415ce1c505f8cf48dfbfbe72e"
  }
 }
 ```
@@ -659,4 +659,4 @@
 python3 -m unittest tests.test_t4 -v
 ```
 
-(tests/test_t4.py) は、上のブロックの (analysis_files) のハッシュ、(nichika/t4.py) の定数、第8.8節の登録ブロックの (SHA-256)、第8.2節・第8.4節・第8.6節の登録ブロックが変わっていないこと、選定表が規則から再現できることを確かめる。
+(tests/test_t4.py) は、上のブロックの (analysis_files) のハッシュ、(closure_probe/t4.py) の定数、第8.8節の登録ブロックの (SHA-256)、第8.2節・第8.4節・第8.6節の登録ブロックが変わっていないこと、選定表が規則から再現できることを確かめる。
