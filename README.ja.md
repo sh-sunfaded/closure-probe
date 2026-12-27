@@ -50,6 +50,7 @@ print(classify(profile))
 - [測定の詳細](docs/measurements.ja.md): 指標の定義と、各実験の実行方法
 - [研究記録の索引](docs/research-records.ja.md): 凍結基準・作業指示書・報告書・結果ディレクトリの案内
 - [FREEZE.md](FREEZE.md): 実験の前に固定した判定基準
+- [REPORT-LEAN.md](REPORT-LEAN.md): 信頼の運搬の理論(THEORY-TRUST.md)の導出を Lean 4 で証明した報告
 
 ## 開発
 

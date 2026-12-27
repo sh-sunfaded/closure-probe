@@ -50,6 +50,7 @@ To measure your own network, pass a function of the form above instead of `subje
 - [Measurement details](docs/measurements.md): metric definitions and how to run each experiment
 - [Research record index](docs/research-records.md): frozen criteria, task orders, reports, and result directories
 - [FREEZE.md](FREEZE.md): criteria fixed before the experiments (Japanese)
+- [REPORT-LEAN.md](REPORT-LEAN.md): Lean 4 proofs of the derivations in the trust-transport theory (THEORY-TRUST.md) (Japanese)
 
 ## Development
 
