@@ -1,11 +1,11 @@
-"""第8.10節の (P9)(P10) の判定を、nichika を読まずに部品から独立に再現する(標準ライブラリのみ)。
+"""第8.10節の (P9)(P10) の判定を、closure_probe を読まずに部品から独立に再現する(標準ライブラリのみ)。
 
 使い方(repo根から):
     python3 theory/rev1_check.py            # rev1-results/parts/ の部品と THEORY-TRUST.md 第8.10節の登録ブロックから判定
     python3 theory/rev1_check.py --json
 
 登録の区間・当てはめ値は THEORY-TRUST.md 第8.10節の登録ブロックの本文から読み、受理数と恒等段の照合は部品から読む。
-nichika/rev1.py とは別の実装(逆正規はニュートン法、t 分布の上側確率は密度のシンプソン積分)で計算する。
+closure_probe/rev1.py とは別の実装(逆正規はニュートン法、t 分布の上側確率は密度のシンプソン積分)で計算する。
 """
 import json
 import math

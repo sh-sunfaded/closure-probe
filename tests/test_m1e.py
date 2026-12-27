@@ -2,10 +2,10 @@
 import json
 import unittest
 
-from nichika.capacity import capacity_curve
-from nichika.m1e import run_m1e
-from nichika.subjects import ExactProductSubject, MLPSubject
-from nichika.verdict import VERDICT_A, classify
+from closure_probe.capacity import capacity_curve
+from closure_probe.m1e import run_m1e
+from closure_probe.subjects import ExactProductSubject, MLPSubject
+from closure_probe.verdict import VERDICT_A, classify
 
 
 def _small_kwargs():

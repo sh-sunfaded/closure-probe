@@ -1,11 +1,11 @@
-"""第8.14節の (P14) の判定を、nichika を読まずに部品から独立に再現する(標準ライブラリのみ)。
+"""第8.14節の (P14) の判定を、closure_probe を読まずに部品から独立に再現する(標準ライブラリのみ)。
 
 使い方(repo根から):
     python3 theory/t6_check.py            # t6-results/parts/ の部品と THEORY-TRUST.md 第8.14節の登録ブロックから判定
     python3 theory/t6_check.py --json
 
 当てはめ値・表・区間・判定規則の定数は THEORY-TRUST.md 第8.14節の登録ブロックの本文から読み、受理数と恒等段の照合は部品から読む。
-nichika/t6.py とは別の実装(逆正規はニュートン法、Fisher の区間は対数の式)で計算する。刻み別の残差相関(報告用)も出す。
+closure_probe/t6.py とは別の実装(逆正規はニュートン法、Fisher の区間は対数の式)で計算する。刻み別の残差相関(報告用)も出す。
 """
 import json
 import os

@@ -4,7 +4,7 @@ import json
 import os
 import unittest
 
-from nichika import t1
+from closure_probe import t1
 
 _ROOT = os.path.join(os.path.dirname(__file__), "..")
 

@@ -14,7 +14,7 @@
 import random
 import unittest
 
-from nichika.rungs import (
+from closure_probe.rungs import (
     M1G_RUNGS,
     RUNGS,
     build_opt_cache,
@@ -22,7 +22,7 @@ from nichika.rungs import (
     identity_params,
     make_kappa,
 )
-from nichika.subjects import ExactProductSubject
+from closure_probe.subjects import ExactProductSubject
 
 THETAS = (0.1, 0.2)
 OPT_N_X = 5

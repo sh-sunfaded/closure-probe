@@ -35,39 +35,39 @@ In addition to the 4 quantities (point measurement), distribution measurements (
 Demo with 4 subjects (positive, negative, negative control, and trained MLP):
 
 ```console
-$ nichika demo            # tabular (both tasks)
-$ nichika demo --json     # JSON for machine reading
+$ closure-probe demo            # tabular (both tasks)
+$ closure-probe demo --json     # JSON for machine reading
 ```
 
 M1-c main measurement (one condition = JSON per task × training steps):
 
 ```console
-$ nichika m1c --task product --steps 1200
-$ nichika m1c --task action --steps 6000
+$ closure-probe m1c --task product --steps 1200
+$ closure-probe m1c --task action --steps 6000
 ```
 
 M1-d drift curve (bulk measurement of checkpoints of one continuous training run):
 
 ```console
-$ nichika m1d --task product
+$ closure-probe m1d --task product
 ```
 
 M1-e capacity curve (B/C separation. Paired measurement of identity stage and fixed linear gauge stage):
 
 ```console
-$ nichika m1e --task product
+$ closure-probe m1e --task product
 ```
 
 M1-f high-stage capacity curve (capacity ladder 5 points 16/20/24/48/96. Real affine stage and single-hidden quaternion layer optimized with identity-decay annealing):
 
 ```console
-$ nichika m1f --task product
+$ closure-probe m1f --task product
 ```
 
 M1-g asymptotic capacity curve (capacity ladder 9 points 16/20/24/48/96/192/384/96x2/192x2. Measures the 4-point grid = current / depth x2 / width x2 / both x2, up to the asymptotic stages of width-extension 2 stages and 2-hidden 2 stages):
 
 ```console
-$ nichika m1g --point current --task product
+$ closure-probe m1g --point current --task product
 ```
 
 The M1-g main measurement is heavy (tens of minutes per grid point × task), so run it split into components (grid point × task) and assemble when they finish. Components are fully deterministic with frozen random sequences, so there is no order dependence, and they can run in parallel with `--jobs`.
@@ -82,17 +82,17 @@ Existing components are skipped (rerun with `--force`), so you can resume from t
 
 Score evaluation cuts off the remaining sweep angles as soon as there is a prospect that the provisional value will fall below the current best (early rejection). Cutoff does not change the acceptance judgment or the ratio-measure guard, so results completely match computing all sweep angles (calls that do not pass the best value always return full evaluation).
 
-(nichika-scorer) is a prerequisite dependency. Distribution is the sdist on (PyPI) (C++ extension), and requires (g++) and (CPython) development headers. Installs with (pip install .). The guarantee of running on pure standard library only has been revoked. Delegating the annealing score evaluation to (C++) happens only when (--scorer) is attached; otherwise it is the (python) canonical path (kept as the canonical path for cross-checking). Since the order of operations does not change, it is (bit)-identical to the (python) canonical, and the component JSON records the used path ((scoring_path): (python) or (scorer)). (Bit)-identity is a per-machine property, so please run the golden test on the machine you introduce it on.
+(closure-scorer) is the renamed prerequisite dependency. Its sdist is not yet published on PyPI as of 2026-12-27; publication is a separate step. After publication, it requires (g++) and (CPython) development headers. The guarantee of running on pure standard library only has been revoked. Delegating the annealing score evaluation to (C++) happens only when (--scorer) is attached; otherwise it is the (python) canonical path (kept as the canonical path for cross-checking). Since the order of operations does not change, it is (bit)-identical to the (python) canonical, and the component JSON records the used path ((scoring_path): (python) or (scorer)). (Bit)-identity is a per-machine property, so please run the golden test on the machine you introduce it on.
 
 ```console
-$ pip install nichika-scorer
+$ pip install closure-scorer  # after the new distribution is published
 $ python3 scripts/drive_m1g.py run --all --jobs 8 --scorer
 ```
 
 As a library:
 
 ```python
-from nichika import MLPSubject, classify, measure
+from closure_probe import MLPSubject, classify, measure
 
 subject = MLPSubject([8, 24, 24, 4], seed=42)
 subject.train(steps=1200, batch=16, lr=0.05, seed=43)
@@ -104,8 +104,8 @@ print(classify(profile))
 To measure the second task (action regression), fix the rotation q and switch the measurement mode:
 
 ```python
-from nichika import MLPSubject, measure, rotation_q
-from nichika import TASK2_ANGLES_RAD, TASK2_AXIS
+from closure_probe import MLPSubject, measure, rotation_q
+from closure_probe import TASK2_ANGLES_RAD, TASK2_AXIS
 
 q = rotation_q(TASK2_ANGLES_RAD[1], TASK2_AXIS)
 subject = MLPSubject([8, 24, 24, 4], seed=42)
