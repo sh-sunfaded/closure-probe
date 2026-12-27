@@ -1,5 +1,7 @@
 # Nichika
 
+[![lean](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml)
+
 English | [日本語](README.ja.md)
 
 A Python research tool that measures how well a trained neural network has learned the rules of rotation.
