@@ -1,6 +1,6 @@
 # 理論の形式検証(Lean 4)の報告 2026-12-26
 
-(THEORY-TRUST.md)(信頼の運搬の理論)のうち、演繹で導かれている主張を (Lean 4)+(Mathlib) で証明した。新規測定はしていない。理論の文書・正本・実装はどれも書き換えていない。本書だけをコミットし、(Lean) のソースは付録Aに全文を載せた。
+(THEORY-TRUST.md)(信頼の運搬の理論)のうち、演繹で導かれている主張を (Lean 4)+(Mathlib) で証明した。新規測定はしていない。理論の文書・正本・実装はどれも書き換えていない。(Lean) のソースは付録Aに全文を載せた(2026-12-27 に (lean/) へも追加)。
 
 ## 1. 結論
 
@@ -102,12 +102,12 @@ b770b1090948e786e6b0cb5e54b5a4ec884ca6f467238c50e3f09e5036fdd1d1  Trustlean/Clas
 
 ## 5. 再現
 
+ソースは (lean/) にある(2026-12-27 に追加。付録Aと同じ内容で、第2節の (SHA-256) とも一致する)。
+
 ```sh
 curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-lake +leanprover-community/mathlib4:lean-toolchain new trustlean math
-cd trustlean
+cd lean
 lake exe cache get
-# 付録Aの5ファイルを Trustlean/ に置き、Trustlean.lean を付録Aの内容にする
 lake build
 ```
 
