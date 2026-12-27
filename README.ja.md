@@ -1,10 +1,8 @@
-# closure-probe
+# Nichika
 
-[![lean](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml)
+[![lean](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml)
 
 [English](README.md) | 日本語
-
-repo名は `closure-probe`です。PythonパッケージとCLIの名前は `nichika` のままです。
 
 学習済みのニューラルネットワークが、「回転」の規則をどれだけ正しく身に付けたかを測るPythonの研究用ツールです。
 
@@ -29,7 +27,7 @@ Cのうち、出力を補正すれば規則に従うものをBと呼びます。
 Python 3.10以上と、g++などのC++コンパイラーが必要です。
 
 ```sh
-pip install git+https://github.com/sh-sunfaded/closure-probe
+pip install git+https://github.com/sh-sunfaded/nichika
 nichika demo
 ```
 
