@@ -8,7 +8,7 @@ JSONへ書き、全部品(追試は走らせた分)が揃ったら(assemble)で 
 (M2)は焼きなましを走らせないので(--scorer)は評価器の経路に影響しない(スイッチは(m1g)(m1h)と
 同じ作法で受け付け、部品JSONの(scoring_path)に記録するだけ)。
 
-使い方(repo根から。nichika-scorerが前提):
+使い方(repo根から。closure-scorerが前提):
     python3 scripts/drive_m2.py status
     python3 scripts/drive_m2.py run --point width2x
     python3 scripts/drive_m2.py run --all --jobs 8      # 主判定と対照の未完了部品(追試は--followup)
@@ -25,7 +25,7 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from nichika import m2
+from closure_probe import m2
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 RESULTS_DIR = os.path.join(ROOT, "m2-results")

@@ -2,8 +2,8 @@
 import random
 import unittest
 
-from nichika.quat import normalize
-from nichika.rungs import (
+from closure_probe.quat import normalize
+from closure_probe.rungs import (
     HIDDEN_WIDTHS,
     M1G_HIDDEN_WIDTHS,
     M1G_RUNGS,
@@ -16,7 +16,7 @@ from nichika.rungs import (
     make_kappa,
     n_params,
 )
-from nichika.subjects import ExactProductSubject
+from closure_probe.subjects import ExactProductSubject
 
 _SAMPLE_US = (
     (1.0, 0.0, 0.0, 0.0),
