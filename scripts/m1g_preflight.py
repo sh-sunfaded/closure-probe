@@ -14,16 +14,16 @@ import os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from nichika.measure import DEFAULT_THETAS
-from nichika.quat import normalize
-from nichika.rungs import (
+from closure_probe.measure import DEFAULT_THETAS
+from closure_probe.quat import normalize
+from closure_probe.rungs import (
     PARAMS_BY_RUNG,
     build_opt_cache,
     high_optimize,
     identity_params,
     make_kappa,
 )
-from nichika.subjects import ExactProductSubject
+from closure_probe.subjects import ExactProductSubject
 
 
 def distorted_subject(seed: int = 123, scale: float = 0.1):

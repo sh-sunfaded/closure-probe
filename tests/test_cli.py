@@ -5,7 +5,7 @@ import json
 import unittest
 from unittest import mock
 
-from nichika.cli import main, run_demo
+from closure_probe.cli import main, run_demo
 
 
 class TestCli(unittest.TestCase):
@@ -26,7 +26,7 @@ class TestCli(unittest.TestCase):
     def test_m1g_point_wiring(self):
         """m1gコマンドの結線検査(runnerはモックで受けて凍結呼出だけを検査する)。"""
         buf = io.StringIO()
-        with mock.patch("nichika.cli.run_m1g_point", return_value={"point_key": "current", "classification": "C"}) as patched:
+        with mock.patch("closure_probe.cli.run_m1g_point", return_value={"point_key": "current", "classification": "C"}) as patched:
             with contextlib.redirect_stdout(buf):
                 rc = main(["m1g", "--point", "current", "--task", "action", "--n-x", "5", "--n-g", "4"])
         self.assertEqual(rc, 0)

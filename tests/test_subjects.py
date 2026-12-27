@@ -2,8 +2,8 @@
 import random
 import unittest
 
-from nichika.quat import E, perturb, qdist, qinv, qmul, rand_unit_q
-from nichika.subjects import ConstantSubject, ExactProductSubject, MLPSubject
+from closure_probe.quat import E, perturb, qdist, qinv, qmul, rand_unit_q
+from closure_probe.subjects import ConstantSubject, ExactProductSubject, MLPSubject
 
 
 def act(g, x):

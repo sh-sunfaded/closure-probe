@@ -1,8 +1,8 @@
 """容量探針の検査。両側ラッパーの不変性定理(距離保存)を機械保証する。"""
 import unittest
 
-from nichika.capacity import capacity_probe
-from nichika.subjects import ExactProductSubject, MLPSubject
+from closure_probe.capacity import capacity_probe
+from closure_probe.subjects import ExactProductSubject, MLPSubject
 
 
 class TestCapacity(unittest.TestCase):

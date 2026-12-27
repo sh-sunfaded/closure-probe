@@ -8,6 +8,7 @@ The root-level records stay at their original paths because frozen manifests, re
 
 - [FREEZE.md](../FREEZE.md): criteria fixed before the experiments
 - [THEORY-TRUST.md](../THEORY-TRUST.md): theory and preregistered predictions
+- [Rename and reseal record](../RENAME-RESEAL-2026-12-27.md): identifier changes and reseal evidence from 2026-12-27
 
 ## T1 to T6
 

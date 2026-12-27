@@ -8,6 +8,7 @@
 
 - [FREEZE.md](../FREEZE.md): 実験前に固定した判定基準
 - [THEORY-TRUST.md](../THEORY-TRUST.md): 理論と事前登録した予測
+- [改名・再封印の記録](../RENAME-RESEAL-2026-12-27.md): 2026-12-27の識別子変更と再封印の証跡
 
 ## T1〜T6
 
