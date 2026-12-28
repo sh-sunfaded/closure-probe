@@ -1,14 +1,17 @@
 # 理論の形式検証(Lean 4)の報告 2026-12-26
 
-(THEORY-TRUST.md)(信頼の運搬の理論)のうち、演繹で導かれている主張を (Lean 4)+(Mathlib) で証明した。新規測定はしていない。理論の文書・正本・実装はどれも書き換えていない。(Lean) のソースは付録Aに全文を載せた(2026-12-27 に (lean/) へも追加)。
+(THEORY-TRUST.md)(信頼の運搬の理論)のうち、演繹で導かれている主張を (Lean 4)+(Mathlib) で証明した。新規測定はしていない。(Lean) のソースは付録Aに全文を載せた(2026-12-27 に (lean/) へも追加)。
+
+2026-12-28 追記: 理論の検証((THEORY-TRUST.md) 第11節、(verification/))で見つかった誤りの反例と、訂正版の理論の導出を3つのモジュール((ScaleLaw)(Transport)(Procedures)、計31本)として追加した。下の結論・環境・第3.3節・第4節・付録Aはこの追加を含む。
 
 ## 1. 結論
 
-- 定理42本と補題10本(計52本)を証明し、全て (sorry) なしでビルドが通った。依存する公理は (Lean) の標準の3つ((propext)(Classical.choice)(Quot.sound))だけである。
+- 定理71本と補題12本(計83本)を証明し、全て (sorry) なしでビルドが通った(2026-12-26 の時点では定理42本と補題10本)。依存する公理は (Lean) の標準の3つ((propext)(Classical.choice)(Quot.sound))だけである。
 - 第2〜6節の導出(簡約1、受理率差の分解、位置尺度の分解、符号一致の確率 (Phi(D))、吸収率の符号、分類(B)の同値、帯への選別)は、本文が置いた仮定の下で全て成り立つ。
+- 本文の主張のうち3つは誤りで、反例を証明した(第3.3節): 「位置の項は吸収率で決まる」(差の形では吸収率だけでは決まらない)、「(Wilson) 区間は有限サンプルの保証を与える」(被覆が0.84未満になる受理率がある)、「第10.3節の区間の理論保証は 1-2alpha」(分布によらない保証はない)。
 - 本文の数値(第4.3節の (Delta M)・吸収率・(D)、第5.4・6・7・10節の数値)は、本文の入力値から計算して全て本文の丸めと一致した。
-- 本文との食い違いは1点だけ見つかった。第5.2節の同値の左端は、本文の (0 < M(f) - tau) ではなく (0 <= M(f) - tau) が正しい(第3.1節)。受理器が狭義の不等号 (c < tau) を使うので、(M(f) = tau) の被験体は非閉包で、(B) に入りうる。この境界の1点を除けば本文の形でも同値である(定理 (classB_iff_strict))。実測の (M) は連続値なので、既存の判定には影響しない。
-- 仮定(S1)(S2)そのものや、当てはめ・区間・予測は経験的な主張なので、証明の対象にしていない(第4節)。
+- 導出の検証で見つかった本文との食い違いは1点だった(2026-12-27 に本文を訂正済み)。第5.2節の同値の左端は、本文の (0 < M(f) - tau) ではなく (0 <= M(f) - tau) が正しい(第3.1節)。受理器が狭義の不等号 (c < tau) を使うので、(M(f) = tau) の被験体は非閉包で、(B) に入りうる。この境界の1点を除けば本文の形でも同値である(定理 (classB_iff_strict))。記録のある腕に (M) がちょうど 0.150000 のものはないので、既存の判定には影響しない(2026-12-28 理由を直した。元は「(M) は連続値なので」だったが、(M) は小数6桁に丸めて記録される)。
+- 仮定(S1)(S2)そのものや、当てはめ・区間・予測は経験的な主張なので、証明の対象にしていない(第4節)。これらを測定で確かめた結果は (THEORY-TRUST.md) 第11節にある。
 
 ## 2. 環境
 
@@ -16,8 +19,8 @@
 | --- | --- |
 | (Lean) | (leanprover/lean4:v4.38.0-rc2) |
 | (Mathlib) | (v4.38.0-rc2)(コミット (3b556f815b813d7d43e156c4ffc2c07abb413ce0)) |
-| ソース | 5ファイル・544行(付録A) |
-| ビルド | `lake build` が成功(18495 jobs) |
+| ソース | 8ファイル・952行(付録A) |
+| ビルド | `lake build` が成功(18501 jobs) |
 
 ソースの (SHA-256):
 
@@ -27,6 +30,9 @@ d9556af16e3ec6a2774c984fd228d692eff8363a9927099823965cc1743bf359  Trustlean/Acce
 581aca2fd7c933ff78c4460f2c313ad1303b720a30a4702498f358a757c96250  Trustlean/LocationScale.lean
 b770b1090948e786e6b0cb5e54b5a4ec884ca6f467238c50e3f09e5036fdd1d1  Trustlean/Classification.lean
 8640fd3b66702aae9c1ed1c81c306005b563287316f49fcb66fefee2b9cecd60  Trustlean/Numerics.lean
+79d574d76596fa862cbe3f62b37312db91fc9ffa84892d65d03e17eca29f597b  Trustlean/ScaleLaw.lean
+787a300fee52e9dda8c65bd8e2eb7c60418dfd700a177af455a42b1194d9526f  Trustlean/Transport.lean
+538e05e79e74ad9a423e3ed82ea80b6b0f72cd93e6afe61a7f8ce8f1eb22b994  Trustlean/Procedures.lean
 ```
 
 ## 3. 証明した主張
@@ -90,14 +96,33 @@ b770b1090948e786e6b0cb5e54b5a4ec884ca6f467238c50e3f09e5036fdd1d1  Trustlean/Clas
 
 第4.3節の (D) は (abs(Delta M)) を凍結値の分母で割った値として計算した。第4.3節の表の「位置の項」の列(受理率の単位)と (Phi(D)) の列は (Phi) の数値を要するので検算していない。
 
+### 3.3 訂正と反例(2026-12-28 追加)
+
+| 本文 | 主張 | 定理 | 置いた仮定 |
+| --- | --- | --- | --- |
+| 2.4 の背景 | 輸送は常にコサイクルで、一貫性が完全なら準同型になる | (transport_cocycle)(consistent_imp_hom) | 群の作用 |
+| 2.4 の背景 | 一様な一貫性の誤差から準同型性の誤差の上界が出る。ただし一貫性の閾値0.15では上界は0.353で、準同型性の閾値0.10を保証しない((S1) は定理ではなく測定で確かめる仮定である) | (hom_error_le)(hom_ratio_le)(hom_bound_at_thresholds) | 両側不変な距離 |
+| 11.3 | (S = M exp(ς Z))、(Z ~ N(0,1)) なら受理率は (Phi(log(tau/M)/ς)) | (scale_accept_iff)(scale_acceptRate) | (tau, M, ς > 0) |
+| 11.3 | 幅 (ς) が同じなら、受理率が上がることと位置が下がることは同値 | (Phi_strictMono)(scale_sign) | 同上 |
+| 11.3 | 倍率 (S/M) の分布が共通なら、受理率は比 (tau/M) だけで決まり、位置が下がって受理率が下がることはない。2つの境目 (tau/M) の間に質量があれば必ず上がる(分布の形は仮定しない) | (lawRate_eq)(lawRate_antitone)(lawRate_strict) | (S = M ξ)、(ξ) の分布は共通の有限測度、(tau, M > 0) |
+| 11.3 | 倍率の対数の平均が腕ごとに違うとき、受理率が上がることは「位置の対数 + その平均」が下がることと同値 | (scale_sign_shift) | (tau, M, ς > 0)、幅は同じ |
+| 11.3 | 幅が広がると、位置が下がっても受理率が下がることがある(条件と例) | (scale_sign_fails_of_wider)(scale_sign_fails_example) | 同上 |
+| 11.3 | 積の形では、位置の項は吸収率 (a) だけで決まる: (-log(1 - a)/ς) | (scale_position_term) | (tau, M > 0) |
+| 2.5 の訂正 | 差の形では、位置の項は吸収率だけでは決まらない(反例)。正しくは吸収率 × (M(f)/s) | (additive_position_term_not_function_of_absorption)(additive_position_term) | (s ≠ 0)、(M(f) ≠ 0) |
+| 11.2 | 位置を (M exp(ε)) と誤って測ると、(z) の残差はちょうど (ε/ς) になり、分散は (Var ε/ς^2) | (surplus_eq_measurement_error)(surplus_variance) | (tau, M > 0) |
+| 11.2 | 誤差つきの位置に回帰すると傾きは (λ = Var x/(Var x + Var e)) 倍に浅くなり、平均の位置が違う2族の間に見かけの差 ((1-λ) b (μ1-μ2)) が出る | (attenuated_slope)(spurious_family_offset) | 2乗可積分、誤差が位置と無相関 |
+| 2.3 の訂正 | (n = 500)、(z = 1.959964) の (Wilson) 区間の被覆は、受理率0.00035 で0.84未満 | (lt_wilsonLo)(wilson_no_guarantee) | なし |
+| 10.3 の訂正 | 全点の当てはめに1点抜き残差の分位点を足し引きする区間には、分布によらない被覆の保証がない(被覆0の例) | (jackknife_no_guarantee) | なし |
+| 10.5 の訂正 | 較正点を共有する32本で外れ5点以上の確率は0.0538(二項分布では0.0204)、8本で外れ3点以上は0.0112 | (missProb_sum)(p9_level)(p9_level_binomial)(p13_level) | 交換可能で同順位なし(数え上げの式は定義として置いた) |
+
 ## 4. 証明していないもの
 
 次は演繹ではなく経験的な主張か、統計手続きの性質なので、本書の対象外とした。
 
-1. 仮定(S1)(提案ごとにも準同型性と非自明性が拘束しない)と仮定(S2)(位置尺度族と正規の余剰)そのもの。本書の定理は、これらを仮定として受け取ったときに本文の導出が正しいことだけを示す。
+1. 仮定(S1)(提案ごとにも準同型性と非自明性が拘束しない)と仮定(S2)(位置尺度族と正規の余剰)そのもの。本書の定理は、これらを仮定として受け取ったときに本文の導出が正しいことだけを示す。測定での確かめは (THEORY-TRUST.md) 第11節にある((S1) は全提案で成立、(S2) は余剰・族の項・差の形に誤りがあり訂正)。
 2. 最尤の当てはめの値((beta)(s)(sigma)(rho)、第4.1・10.2節)と、その不確かさ。
-3. (Wilson) 区間と対応ブートストラップの被覆。
-4. CV+ の理論保証 (1 - 2 alpha)(第10.3節)。分位点の番号と上限の数値だけを検算した。
+3. (Wilson) 区間の被覆の最小値(反例1点の上界だけを証明した。最小値の数値は (verification/check_procedures.py) が二項分布の和で計算する)と、対応ブートストラップの被覆。
+4. 較正点を共有する区間の外れの数の分布の導出(第3.3節の (missProb) は定義として置いた。乱数での照合は同じスクリプトにある)。
 5. 第4.2節の予測区間、第8節の予測と登録した数値、各実験の判定。
 
 ## 5. 再現
@@ -133,6 +158,9 @@ import Trustlean.Coupling
 import Trustlean.LocationScale
 import Trustlean.Classification
 import Trustlean.Numerics
+import Trustlean.ScaleLaw
+import Trustlean.Transport
+import Trustlean.Procedures
 ```
 
 ### Trustlean/Acceptor.lean
@@ -700,6 +728,429 @@ theorem rev2_den :
 theorem cvplus_rank : ⌈(0.95 : ℝ) * (41 + 1)⌉₊ = 40 ∧ (0.95 : ℝ) < 41 / 42 := by
   refine ⟨?_, by norm_num⟩
   rw [Nat.ceil_eq_iff (by norm_num)]; norm_num
+
+end Trust
+```
+
+### Trustlean/ScaleLaw.lean
+
+```lean
+import Mathlib
+import Trustlean.LocationScale
+
+/-!
+# 第11節: 積の形の位置曲線と、位置の測定誤差
+
+提案ごとの一貫性が `S = M · exp(ς Z)`(`M` は位置、`ς` は相対的な幅)に従うとき、
+受理 `S < τ` は `Z < log(τ/M)/ς` と同値で、`Z ~ N(0,1)` なら受理率は `Φ(log(τ/M)/ς)` になる。
+位置を誤差つきの値 `M·exp(ε)` で置き換えると、`z` の残差は `ε/ς` そのものになる。
+-/
+
+open MeasureTheory ProbabilityTheory Set
+open scoped NNReal
+
+namespace Trust
+
+/-- Φ は狭義単調(正規分布はどの区間にも正の質量を置く)。 -/
+theorem Phi_strictMono : StrictMono Phi := by
+  intro x y hxy
+  have hsplit : Phi y = Phi x + (gaussianReal 0 1).real (Ioc x y) := by
+    unfold Phi
+    rw [← Set.Iic_union_Ioc_eq_Iic hxy.le,
+      measureReal_union (Set.Iic_disjoint_Ioc le_rfl) measurableSet_Ioc]
+  have hpos : 0 < (gaussianReal 0 1).real (Ioc x y) := by
+    rw [measureReal_def, ENNReal.toReal_pos_iff]
+    refine ⟨pos_iff_ne_zero.2 fun h0 => ?_, measure_lt_top _ _⟩
+    have hv := gaussianReal_absolutelyContinuous' (0 : ℝ) (v := 1) one_ne_zero h0
+    rw [Real.volume_Ioc, ENNReal.ofReal_eq_zero] at hv
+    linarith
+  linarith
+
+/-- 積の形の受理条件: `M·exp(ς z) < τ ⟺ z < log(τ/M)/ς`。 -/
+theorem scale_accept_iff {τ M ς : ℝ} (hτ : 0 < τ) (hM : 0 < M) (hς : 0 < ς) (z : ℝ) :
+    M * Real.exp (ς * z) < τ ↔ z < Real.log (τ / M) / ς := by
+  rw [lt_div_iff₀ hς, mul_comm z ς, Real.lt_log_iff_exp_lt (div_pos hτ hM), lt_div_iff₀ hM,
+    mul_comm]
+
+/-- **積の形の位置曲線**: `S = M·exp(ς Z)`、`Z ~ N(0,1)` なら `P[S < τ] = Φ(log(τ/M)/ς)`。 -/
+theorem scale_acceptRate {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {Z : Ω → ℝ} (hZ : HasLaw Z (gaussianReal 0 1) P) {τ M ς : ℝ}
+    (hτ : 0 < τ) (hM : 0 < M) (hς : 0 < ς) :
+    P.real {ω | M * Real.exp (ς * Z ω) < τ} = Phi (Real.log (τ / M) / ς) := by
+  have hset : {ω | M * Real.exp (ς * Z ω) < τ} = Z ⁻¹' Iio (Real.log (τ / M) / ς) := by
+    ext ω; simp only [mem_ofPred_eq, mem_preimage, mem_Iio]; exact scale_accept_iff hτ hM hς _
+  rw [hset, ← map_measureReal_apply_of_aemeasurable hZ.aemeasurable measurableSet_Iio, hZ.map_eq]
+  simpa using gaussian_Iio_eq_Phi 1 one_ne_zero (Real.log (τ / M) / ς)
+
+/-- **符号の法則(厳密形)**: 同じ幅 `ς` の下では、受理率が上がることと位置が下がることは同値。
+倍率の分布が同じなら、符号の予言が外れるのは位置を誤差つきで測ったときだけである。 -/
+theorem scale_sign {τ Mf Mk ς : ℝ} (hτ : 0 < τ) (hf : 0 < Mf) (hk : 0 < Mk) (hς : 0 < ς) :
+    Phi (Real.log (τ / Mf) / ς) < Phi (Real.log (τ / Mk) / ς) ↔ Mk < Mf := by
+  rw [Phi_strictMono.lt_iff_lt, div_lt_div_iff_of_pos_right hς,
+    Real.log_lt_log_iff (div_pos hτ hf) (div_pos hτ hk), div_lt_div_iff_of_pos_left hτ hf hk]
+
+/-- **倍率の平均が動く場合の符号**: `log S` の平均が `log M + δ` で、`δ` が腕ごとに違うとき、
+受理率が上がることは `log M + δ` が下がることと同値。`M` が下がっても `δ` がそれ以上に上がれば、受理率は下がる。
+焼きなましで当てた隠れ層つきの `(κ)` で受理率が下がる主な原因は、この `δ` の上昇である。 -/
+theorem scale_sign_shift {τ Mf Mk δf δk ς : ℝ} (hτ : 0 < τ) (hf : 0 < Mf) (hk : 0 < Mk)
+    (hς : 0 < ς) :
+    Phi ((Real.log (τ / Mf) - δf) / ς) < Phi ((Real.log (τ / Mk) - δk) / ς) ↔
+      Real.log Mk + δk < Real.log Mf + δf := by
+  rw [Phi_strictMono.lt_iff_lt, div_lt_div_iff_of_pos_right hς, Real.log_div hτ.ne' hf.ne',
+    Real.log_div hτ.ne' hk.ne']
+  constructor <;> intro h <;> linarith
+
+/-- **幅が広がる場合も符号の法則は崩れる**: 位置が下がっても(`Mk < Mf < τ`)、幅の比 `ςk/ςf` が
+`log(τ/Mk)/log(τ/Mf)` を超えれば、受理率は下がる。 -/
+theorem scale_sign_fails_of_wider {τ Mf Mk ςf ςk : ℝ} (hk : 0 < Mk) (hkf : Mk < Mf) (hf : Mf < τ)
+    (hςf : 0 < ςf) (hςk : 0 < ςk) (hw : Real.log (τ / Mk) / Real.log (τ / Mf) < ςk / ςf) :
+    Phi (Real.log (τ / Mk) / ςk) < Phi (Real.log (τ / Mf) / ςf) := by
+  have hMf : 0 < Mf := hk.trans hkf
+  have hL : 0 < Real.log (τ / Mf) := Real.log_pos ((one_lt_div hMf).2 hf)
+  apply Phi_strictMono
+  rw [div_lt_div_iff₀ hL hςf] at hw
+  rw [div_lt_div_iff₀ hςk hςf]
+  linarith
+
+/-- 上の条件を満たす例(`τ = 0.15`、位置は 0.14 → 0.139、幅は 0.138 → 0.18)。 -/
+theorem scale_sign_fails_example :
+    Phi (Real.log (0.15 / 0.139) / 0.18) < Phi (Real.log (0.15 / 0.14) / 0.138) := by
+  have h14 : 0 < Real.log (0.15 / 0.14 : ℝ) := Real.log_pos (by norm_num)
+  refine scale_sign_fails_of_wider (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) ?_
+  rw [div_lt_div_iff₀ h14 (by norm_num)]
+  have h : Real.log ((0.15 / 0.139 : ℝ) ^ 9) < Real.log ((0.15 / 0.14 : ℝ) ^ 11) :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  rw [Real.log_pow, Real.log_pow] at h
+  push_cast at h
+  linarith
+
+/-- 吸収率 `a = (M(f) - M(κ∘f)) / M(f)`。 -/
+noncomputable def absorption (Mf Mk : ℝ) : ℝ := (Mf - Mk) / Mf
+
+/-- **積の形では、位置の項は吸収率だけで決まる**: `Δz = -log(1 - a)/ς`。 -/
+theorem scale_position_term {τ Mf Mk ς : ℝ} (hτ : 0 < τ) (hf : 0 < Mf) (hk : 0 < Mk) :
+    Real.log (τ / Mk) / ς - Real.log (τ / Mf) / ς = -Real.log (1 - absorption Mf Mk) / ς := by
+  have h1 : 1 - absorption Mf Mk = Mk / Mf := by unfold absorption; field_simp; ring
+  rw [h1, Real.log_div hτ.ne' hk.ne', Real.log_div hτ.ne' hf.ne', Real.log_div hk.ne' hf.ne']
+  ring
+
+/-- **差の形(第2.5節)では、吸収率だけでは決まらない**: 吸収率が同じで位置の項 `-ΔM/s` が違う2組がある。
+第2.5節の「位置の項は吸収率で決まる」は差の形では正しくない(正しくは吸収率 × `M(f)/s`)。 -/
+theorem additive_position_term_not_function_of_absorption (s : ℝ) (hs : s ≠ 0) :
+    ∃ Mf Mk Mf' Mk' : ℝ, 0 < Mf ∧ 0 < Mk ∧ 0 < Mf' ∧ 0 < Mk' ∧
+      absorption Mf Mk = absorption Mf' Mk' ∧ -(Mk - Mf) / s ≠ -(Mk' - Mf') / s := by
+  refine ⟨2, 1, 4, 2, by norm_num, by norm_num, by norm_num, by norm_num, ?_, ?_⟩
+  · unfold absorption; norm_num
+  · intro h; rw [div_left_inj₀ hs] at h; norm_num at h
+
+/-- 差の形での正しい関係: 位置の項 = 吸収率 × `M(f)/s`。 -/
+theorem additive_position_term (Mf Mk s : ℝ) (hf : Mf ≠ 0) :
+    -(Mk - Mf) / s = absorption Mf Mk * (Mf / s) := by
+  unfold absorption; field_simp; ring
+
+/-! ## 分布の形を仮定しない版
+
+`S = M · ξ`(`ξ` の分布は被験体によらず共通)だけを仮定する。正規分布(`ξ = exp(ς Z)`)は1つの近似である。 -/
+
+/-- `ξ` の分布が `μ` のときの受理率 `P[M ξ < τ]`。 -/
+noncomputable def lawRate (μ : Measure ℝ) (τ M : ℝ) : ℝ := μ.real {ξ | M * ξ < τ}
+
+/-- 受理率は比 `τ/M` だけで決まる。 -/
+theorem lawRate_eq (μ : Measure ℝ) {τ M : ℝ} (hM : 0 < M) :
+    lawRate μ τ M = μ.real (Iio (τ / M)) := by
+  unfold lawRate
+  congr 1
+  ext ξ
+  rw [mem_ofPred_eq, mem_Iio, lt_div_iff₀ hM, mul_comm]
+
+/-- **符号の法則(分布の形によらない)**: `ξ` の分布が共通なら、位置が下がって受理率が下がることはない。 -/
+theorem lawRate_antitone (μ : Measure ℝ) [IsFiniteMeasure μ] {τ Mf Mk : ℝ} (hτ : 0 < τ)
+    (hk : 0 < Mk) (hkf : Mk ≤ Mf) : lawRate μ τ Mf ≤ lawRate μ τ Mk := by
+  rw [lawRate_eq μ (hk.trans_le hkf), lawRate_eq μ hk]
+  exact measureReal_mono (Iio_subset_Iio (div_le_div_of_nonneg_left hτ.le hk hkf))
+
+/-- 2つの境目 `τ/M(f)` と `τ/M(κ∘f)` の間に `ξ` の質量があれば、位置が下がると受理率は必ず上がる。 -/
+theorem lawRate_strict (μ : Measure ℝ) [IsFiniteMeasure μ] {τ Mf Mk : ℝ} (hτ : 0 < τ)
+    (hk : 0 < Mk) (hkf : Mk ≤ Mf) (hmass : 0 < μ.real (Ico (τ / Mf) (τ / Mk))) :
+    lawRate μ τ Mf < lawRate μ τ Mk := by
+  have hle : τ / Mf ≤ τ / Mk := div_le_div_of_nonneg_left hτ.le hk hkf
+  have hsplit : μ.real (Iio (τ / Mk)) = μ.real (Iio (τ / Mf)) + μ.real (Ico (τ / Mf) (τ / Mk)) := by
+    have hd : Disjoint (Iio (τ / Mf)) (Ico (τ / Mf) (τ / Mk)) :=
+      disjoint_left.2 fun _ h1 h2 => not_lt_of_ge h2.1 h1
+    rw [← Iio_union_Ico_eq_Iio hle]
+    exact measureReal_union hd measurableSet_Ico
+  rw [lawRate_eq μ (hk.trans_le hkf), lawRate_eq μ hk, hsplit]
+  linarith
+
+/-! ## 位置の測定誤差 -/
+
+/-- **余剰は測定誤差である**: 真の位置 `M` に対し受理率の `z` が `c + log(τ/M)/ς` のとき、
+誤差つきの位置 `M·exp(ε)` から計算した残差は、ちょうど `ε/ς` になる。 -/
+theorem surplus_eq_measurement_error {τ M ς : ℝ} (hτ : 0 < τ) (hM : 0 < M) (c ε : ℝ) :
+    (c + Real.log (τ / M) / ς) - (c + Real.log (τ / (M * Real.exp ε)) / ς) = ε / ς := by
+  rw [Real.log_div hτ.ne' hM.ne', Real.log_div hτ.ne' (by positivity),
+    Real.log_mul hM.ne' (Real.exp_pos ε).ne', Real.log_exp]
+  ring
+
+/-- 余剰の分散は `Var(ε)/ς²`。 -/
+theorem surplus_variance {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} (ε : Ω → ℝ) (ς : ℝ) :
+    variance (fun ω => ε ω / ς) P = variance ε P / ς ^ 2 := by
+  simp_rw [div_eq_inv_mul]
+  rw [variance_const_mul]; ring
+
+/-- **回帰の希薄化**: `z = a + b x`(厳密)でも、誤差つきの `X = x + e`(`Cov(x,e) = 0`)に回帰すると、
+傾きは `b` ではなく `λ b`、`λ = Var x/(Var x + Var e)` になる。 -/
+theorem attenuated_slope {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {x e : Ω → ℝ} (hx : MemLp x 2 P) (he : MemLp e 2 P) (hxe : covariance x e P = 0) (a b : ℝ) :
+    covariance (fun ω => a + b * x ω) (x + e) P / variance (x + e) P
+      = variance x P / (variance x P + variance e P) * b := by
+  have hc : covariance (fun ω => a + b * x ω) (x + e) P = b * variance x P := by
+    rw [covariance_const_add_left (hx.integrable one_le_two |>.const_mul b),
+      covariance_const_mul_left, covariance_add_right hx hx he, hxe, add_zero,
+      covariance_self hx.aemeasurable]
+  rw [hc, variance_add hx he, hxe]; ring
+
+/-- **見かけの族の項**: 2つの族が同じ直線 `z = a + b x` に厳密に従っていても、族の平均位置 `μ₁, μ₂` が違えば、
+誤差つきの位置への族ごとの回帰直線(傾き `λ b`)の切片は `(1-λ) b (μ₁ - μ₂)` だけずれる。 -/
+theorem spurious_family_offset (a b lam μ₁ μ₂ : ℝ) :
+    ((a + b * μ₁) - lam * b * μ₁) - ((a + b * μ₂) - lam * b * μ₂) = (1 - lam) * b * (μ₁ - μ₂) := by
+  ring
+
+end Trust
+```
+
+### Trustlean/Transport.lean
+
+```lean
+import Mathlib
+
+/-!
+# 仮定 (S1) の背景: 輸送のコサイクルと準同型性
+
+`δ^g(x) = f(g·x) f(x)⁻¹` は常にコサイクル `δ^{gh}(x) = δ^g(h·x) δ^h(x)` を満たす。
+したがって輸送が `x` に依らなければ(一貫性が 0 なら)`T` は準同型になり、
+一貫性の誤差が一様に小さければ準同型性の誤差も小さい。ただし受理器が使うのは一様な上界ではなく中央値で、
+上界の大きさも閾値に届かない。(S1) は定理ではなく、測定で確かめる仮定である(第11節)。
+-/
+
+namespace Trust
+
+variable {G X H : Type*} [Group G] [MulAction G X] [Group H]
+
+/-- 輸送 `δ^g(x) = f(g·x) f(x)⁻¹`。 -/
+def transport (f : X → H) (g : G) (x : X) : H := f (g • x) * (f x)⁻¹
+
+/-- **自明コサイクル**: 任意の `f` で `δ^{gh}(x) = δ^g(h·x) δ^h(x)`。 -/
+theorem transport_cocycle (f : X → H) (g h : G) (x : X) :
+    transport f (g * h) x = transport f g (h • x) * transport f h x := by
+  unfold transport; rw [mul_smul]; group
+
+/-- **一貫性が完全なら準同型**: `δ^g(x) = T g`(全ての `x`)なら `T (gh) = T g · T h`。 -/
+theorem consistent_imp_hom [Nonempty X] (f : X → H) (T : G → H)
+    (hT : ∀ g x, transport f g x = T g) (g h : G) : T (g * h) = T g * T h := by
+  obtain ⟨x⟩ := ‹Nonempty X›
+  rw [← hT (g * h) x, transport_cocycle, hT, hT]
+
+variable [PseudoMetricSpace H] [IsIsometricSMul H H] [IsIsometricSMul Hᵐᵒᵖ H]
+
+/-- **一様な一貫性の誤差から準同型性の誤差へ**: 距離が両側不変(単位四元数の弦距離はこれを満たす)で、
+全ての `x` で `dist (δ^g x) (T g) ≤ η g` なら `dist (T (gh)) (T g · T h) ≤ η (gh) + η g + η h`。 -/
+theorem hom_error_le [Nonempty X] (f : X → H) (T : G → H) (η : G → ℝ)
+    (hT : ∀ g x, dist (transport f g x) (T g) ≤ η g) (g h : G) :
+    dist (T (g * h)) (T g * T h) ≤ η (g * h) + η g + η h := by
+  obtain ⟨x⟩ := ‹Nonempty X›
+  have h1 : dist (T (g * h)) (transport f (g * h) x) ≤ η (g * h) := by
+    rw [dist_comm]; exact hT _ _
+  have h2 : dist (transport f (g * h) x) (T g * transport f h x) ≤ η g := by
+    rw [transport_cocycle, dist_mul_right]; exact hT _ _
+  have h3 : dist (T g * transport f h x) (T g * T h) ≤ η h := by
+    rw [dist_mul_left]; exact hT _ _
+  calc dist (T (g * h)) (T g * T h)
+      ≤ dist (T (g * h)) (transport f (g * h) x)
+          + dist (transport f (g * h) x) (T g * transport f h x)
+          + dist (T g * transport f h x) (T g * T h) := dist_triangle4 _ _ _ _
+    _ ≤ η (g * h) + η g + η h := by linarith
+
+omit [IsIsometricSMul Hᵐᵒᵖ H] in
+/-- 相対値の形: 一様な一貫性の比 `c < 1` の下で、受理器の準同型性の比は `2c/(1-c)` 以下になる。 -/
+theorem hom_ratio_le (T : G → H) {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c < 1) (g h : G)
+    (hpos : 0 < dist (T g) 1 + dist (T h) 1)
+    (herr : dist (T (g * h)) (T g * T h)
+      ≤ c * dist (T (g * h)) 1 + c * dist (T g) 1 + c * dist (T h) 1) :
+    dist (T (g * h)) (T g * T h) / (dist (T g) 1 + dist (T h) 1) ≤ 2 * c / (1 - c) := by
+  set e := dist (T (g * h)) (T g * T h) with he
+  have h1 : dist (T g * T h) 1 ≤ dist (T g) 1 + dist (T h) 1 := by
+    calc dist (T g * T h) 1 ≤ dist (T g * T h) (T g * 1) + dist (T g * 1) 1 := dist_triangle _ _ _
+      _ = dist (T g) 1 + dist (T h) 1 := by rw [dist_mul_left, mul_one]; ring
+  have h2 : dist (T (g * h)) 1 ≤ e + (dist (T g) 1 + dist (T h) 1) :=
+    (dist_triangle _ (T g * T h) _).trans (by linarith)
+  have h3 : e * (1 - c) ≤ 2 * c * (dist (T g) 1 + dist (T h) 1) := by nlinarith
+  rw [div_le_div_iff₀ hpos (by linarith)]
+  exact h3
+
+/-- 上の上界が受理器の準同型性の閾値 0.10 を下回るのは一様な一貫性が `1/21`(約 0.048)未満のときで、
+一貫性の閾値 0.15 では上界は 0.353 になり、0.10 を保証しない。(S1) はこの上界からは出てこないので、
+測定で確かめる仮定として残る。 -/
+theorem hom_bound_at_thresholds :
+    (∀ c : ℝ, 0 ≤ c → c < 1 / 21 → 2 * c / (1 - c) < 0.10) ∧
+      (0.10 : ℝ) < 2 * 0.15 / (1 - 0.15) := by
+  refine ⟨fun c h0 h1 => ?_, by norm_num⟩
+  rw [div_lt_iff₀ (by linarith)]; linarith
+
+end Trust
+```
+
+### Trustlean/Procedures.lean
+
+```lean
+import Mathlib
+
+/-!
+# 統計手続きの保証についての反例と訂正(第2.3節・第10.3節・第10.5節)
+
+1. Wilson 区間は有限標本の保証を与えない(R = 500 での反例)。
+2. 全点の当てはめのまわりに1点抜き残差の分位点を取る区間(jackknife)には、
+   分布によらない被覆の保証がない(被覆 0 の例)。
+3. 同じ較正点から作った区間の外れの数は `Bin(N, 0.05)` ではない。N = 32 で外れ5点以上の確率は
+   0.0204 ではなく 0.0538 である。
+-/
+
+open Finset
+
+namespace Trust
+
+/-! ## 1. Wilson 区間 -/
+
+/-- Wilson 区間の下端(repo の `m2.wilson_interval` と同じ式)。 -/
+noncomputable def wilsonLo (z n k : ℝ) : ℝ :=
+  ((k / n + z ^ 2 / (2 * n)) / (1 + z ^ 2 / n)) -
+    z * Real.sqrt (k / n * (1 - k / n) / n + z ^ 2 / (4 * n ^ 2)) / (1 + z ^ 2 / n)
+
+/-- Wilson 区間の上端。 -/
+noncomputable def wilsonHi (z n k : ℝ) : ℝ :=
+  ((k / n + z ^ 2 / (2 * n)) / (1 + z ^ 2 / n)) +
+    z * Real.sqrt (k / n * (1 - k / n) / n + z ^ 2 / (4 * n ^ 2)) / (1 + z ^ 2 / n)
+
+/-- スコア検定で棄却される `p₀ < k/n` は、Wilson 区間の下端より小さい(区間に入らない)。 -/
+theorem lt_wilsonLo {z n k p₀ : ℝ} (hz : 0 < z) (hn : 0 < n) (h1 : p₀ < k / n) (h2 : p₀ ≤ 1 / 2)
+    (hrej : z ^ 2 / n * (p₀ * (1 - p₀)) < (k / n - p₀) ^ 2) : p₀ < wilsonLo z n k := by
+  set p := k / n
+  set w := z ^ 2 / n with hw
+  have hw0 : 0 < w := by positivity
+  have hd : 0 < 1 + w := by linarith
+  have hroot : z * Real.sqrt (p * (1 - p) / n + z ^ 2 / (4 * n ^ 2))
+      = Real.sqrt (w * (p * (1 - p)) + w ^ 2 / 4) := by
+    rw [show w * (p * (1 - p)) + w ^ 2 / 4 = z ^ 2 * (p * (1 - p) / n + z ^ 2 / (4 * n ^ 2)) by
+      rw [hw]; field_simp, Real.sqrt_mul (sq_nonneg z), Real.sqrt_sq hz.le]
+  have hhalf : z ^ 2 / (2 * n) = w / 2 := by rw [hw]; field_simp
+  have hlt : Real.sqrt (w * (p * (1 - p)) + w ^ 2 / 4) < p + w / 2 - p₀ * (1 + w) := by
+    rw [Real.sqrt_lt' (by nlinarith)]
+    nlinarith [mul_pos hd (sub_pos.2 hrej)]
+  unfold wilsonLo
+  rw [hroot, hhalf, ← hw, ← sub_div, lt_div_iff₀ hd]
+  linarith
+
+/-- 受理数 `k` の区間が `p₀` を含む。 -/
+def covers (z : ℝ) (n : ℕ) (p₀ : ℝ) (k : ℕ) : Prop :=
+  wilsonLo z n k ≤ p₀ ∧ p₀ ≤ wilsonHi z n k
+
+open Classical in
+/-- 真の受理率が `p₀` のときの被覆確率(二項分布で `p₀` を含む `k` の確率の和)。 -/
+noncomputable def coverage (z : ℝ) (n : ℕ) (p₀ : ℝ) : ℝ :=
+  ∑ k ∈ range (n + 1),
+    if covers z n p₀ k then (n.choose k : ℝ) * p₀ ^ k * (1 - p₀) ^ (n - k) else 0
+
+/-- `p₀` を含むのが `k = 0` の区間だけなら、被覆確率は `(1-p₀)ⁿ` 以下。 -/
+lemma coverage_le_of_only_zero (z : ℝ) (n : ℕ) (p₀ : ℝ) (hp : p₀ ≤ 1)
+    (h : ∀ k ∈ range (n + 1), k ≠ 0 → ¬ covers z n p₀ k) : coverage z n p₀ ≤ (1 - p₀) ^ n := by
+  unfold coverage
+  rw [Finset.sum_eq_single_of_mem 0 (Finset.mem_range.2 (Nat.succ_pos _))
+    (fun k hk h0 => ite_eq_right (h k hk h0))]
+  split_ifs
+  · simp
+  · exact pow_nonneg (by linarith) _
+
+-- 以下では定義を展開しない(501項の和を型の検査で展開させないため)
+attribute [irreducible] coverage
+
+/-- 数値の補題: `0.99965⁵⁰⁰ < 0.84`(指数を変数にしておくのは、型の検査で冪が展開されるのを避けるため)。 -/
+lemma pow_500_lt (n : ℕ) (hn : n = 500) : (1 - 0.00035 : ℝ) ^ n < 0.84 := by
+  have h5 : (1 - 0.00035 : ℝ) ^ 5 ≤ 0.998252 := by norm_num
+  have h100 : ((1 - 0.00035 : ℝ) ^ 5) ^ 100 ≤ 0.998252 ^ 100 := by gcongr
+  have h2 : (0.998252 : ℝ) ^ 100 < 0.84 := by norm_num
+  have h : (1 - 0.00035 : ℝ) ^ n = ((1 - 0.00035 : ℝ) ^ 5) ^ 100 := by rw [hn, ← pow_mul]
+  rw [h]
+  generalize (0.998252 : ℝ) ^ 100 = c at h100 h2
+  generalize ((1 - 0.00035 : ℝ) ^ 5) ^ 100 = d at h100 ⊢
+  linarith
+
+/-- **Wilson 区間の反例**: 登録と同じ `R = 500`・`z = 1.959964` で、真の受理率が 0.00035 のとき
+被覆確率は 0.84 未満で、名目の 0.95 を保証しない。 -/
+theorem wilson_no_guarantee : coverage 1.959964 500 0.00035 < 0.84 := by
+  suffices key : ∀ n : ℕ, n = 500 → coverage 1.959964 n 0.00035 < 0.84 from key 500 rfl
+  intro n hn
+  have hnot : ∀ k ∈ range (n + 1), k ≠ 0 → ¬ covers 1.959964 n 0.00035 k := by
+    intro k _ hk h
+    have hnr : (n : ℝ) = 500 := by rw [hn]; norm_num
+    have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hk
+    have hdiv : (1 : ℝ) / 500 ≤ (k : ℝ) / n := by rw [hnr]; gcongr
+    refine absurd h.1 (not_le.2
+      (lt_wilsonLo (by norm_num) (by rw [hnr]; norm_num) ?_ (by norm_num) ?_))
+    · refine lt_of_lt_of_le ?_ hdiv; norm_num
+    · have h3 : ((1 : ℝ) / 500 - 0.00035) ^ 2 ≤ ((k : ℝ) / n - 0.00035) ^ 2 := by
+        apply pow_le_pow_left₀ (by norm_num); linarith
+      refine lt_of_lt_of_le ?_ h3; rw [hnr]; norm_num
+  exact (coverage_le_of_only_zero _ _ _ (by norm_num) hnot).trans_lt (pow_500_lt n hn)
+
+/-! ## 2. jackknife -/
+
+/-- **jackknife に分布によらない保証はない**: 訓練点を対称に扱う当てはめの規則で、1点抜き残差が全て 0
+(したがってどの分位点を取っても半幅 0)なのに、新しい点が必ず区間の外に出るものがある。
+第10.3節の区間(全点の当てはめ ± 1点抜き残差の40番目)はこの形なので、「理論保証は 1-2alpha」とは言えない。
+その保証は、1点抜きの予測値も使う jackknife+ / CV+ のものである。 -/
+theorem jackknife_no_guarantee (n : ℕ) (hn : 0 < n) :
+    ∃ A : Multiset (ℝ × ℝ) → ℝ → ℝ, ∀ x : Fin n → ℝ, ∀ xnew : ℝ,
+      let D : Multiset (ℝ × ℝ) := Finset.univ.val.map fun i => (x i, 0)
+      (∀ i, |0 - A (D.erase (x i, 0)) (x i)| = 0) ∧ ∀ q : ℝ, q = 0 → ¬ |0 - A D xnew| ≤ q := by
+  refine ⟨fun D _ => if Multiset.card D = n then 1 else 0, fun x xnew => ⟨fun i => ?_, ?_⟩⟩
+  · have hmem : (x i, (0 : ℝ)) ∈ (Finset.univ.val.map fun i => (x i, (0 : ℝ))) :=
+      Multiset.mem_map.2 ⟨i, by simp, rfl⟩
+    have hcard : Multiset.card
+        ((Finset.univ.val.map fun i => (x i, (0 : ℝ))).erase (x i, 0)) ≠ n := by
+      rw [Multiset.card_erase_of_mem hmem]; simp; omega
+    simp only [ite_eq_right hcard]; norm_num
+  · rintro q rfl
+    simp
+
+/-! ## 3. 較正点を共有する区間の外れの数 -/
+
+/-- 較正点41・新しい点 `N` が交換可能で同順位がないとき、41点の40番目を半幅にした区間から
+`x` 点が外れる確率。41点の順位の置き方 `C(41+N, 41)` 通りのうち、較正の最大の1点と新しい `x` 点が上に並ぶ
+`(x+1)` 通りと、残りの並べ方 `C(39+N-x, 39)` 通りの積。(この数え上げの式は定義として置いており、
+導出は形式化していない。`verification/check_procedures.py` が乱数で照合する。) -/
+def missProb (N x : ℕ) : ℚ := (x + 1) * (39 + N - x).choose 39 / (41 + N).choose 41
+
+/-- 確率の和は 1(N = 32)。 -/
+theorem missProb_sum : ∑ x ∈ range 33, missProb 32 x = 1 := by
+  simp only [missProb]; decide +kernel
+
+/-- **第10.5節の訂正**: 外れ5点以上の確率は 0.05 を超える(0.0538)。`Bin(32, 0.05)` での値は 0.0204 で、
+登録の「片側5%の棄却点」は、較正点の共有を入れると水準 5% をわずかに超える。 -/
+theorem p9_level :
+    (0.0537 : ℚ) < ∑ x ∈ Ico 5 33, missProb 32 x ∧ ∑ x ∈ Ico 5 33, missProb 32 x < 0.0539 := by
+  simp only [missProb]; constructor <;> decide +kernel
+
+/-- `Bin(32, 0.05)` で外れ5点以上の確率は 0.0204(本文の 0.020)。 -/
+theorem p9_level_binomial :
+    (0.0203 : ℚ) < ∑ x ∈ Ico 5 33, (32).choose x * (0.05 : ℚ) ^ x * 0.95 ^ (32 - x) ∧
+      ∑ x ∈ Ico 5 33, (32).choose x * (0.05 : ℚ) ^ x * 0.95 ^ (32 - x) < 0.0205 := by
+  constructor <;> decide +kernel
+
+/-- 第8.12節 (P13) の棄却点3(N = 8)は、共有を入れても 0.0112 で水準 5% を守る。 -/
+theorem p13_level :
+    (0.0111 : ℚ) < ∑ x ∈ Ico 3 9, missProb 8 x ∧ ∑ x ∈ Ico 3 9, missProb 8 x < 0.0113 := by
+  simp only [missProb]; constructor <;> decide +kernel
 
 end Trust
 ```

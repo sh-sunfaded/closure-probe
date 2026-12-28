@@ -46,11 +46,47 @@ theorem scale_acceptRate {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsP
   simpa using gaussian_Iio_eq_Phi 1 one_ne_zero (Real.log (τ / M) / ς)
 
 /-- **符号の法則(厳密形)**: 同じ幅 `ς` の下では、受理率が上がることと位置が下がることは同値。
-符号の予言が外れるのは、位置を誤差つきで測ったときだけである。 -/
+倍率の分布が同じなら、符号の予言が外れるのは位置を誤差つきで測ったときだけである。 -/
 theorem scale_sign {τ Mf Mk ς : ℝ} (hτ : 0 < τ) (hf : 0 < Mf) (hk : 0 < Mk) (hς : 0 < ς) :
     Phi (Real.log (τ / Mf) / ς) < Phi (Real.log (τ / Mk) / ς) ↔ Mk < Mf := by
   rw [Phi_strictMono.lt_iff_lt, div_lt_div_iff_of_pos_right hς,
     Real.log_lt_log_iff (div_pos hτ hf) (div_pos hτ hk), div_lt_div_iff_of_pos_left hτ hf hk]
+
+/-- **倍率の平均が動く場合の符号**: `log S` の平均が `log M + δ` で、`δ` が腕ごとに違うとき、
+受理率が上がることは `log M + δ` が下がることと同値。`M` が下がっても `δ` がそれ以上に上がれば、受理率は下がる。
+焼きなましで当てた隠れ層つきの `(κ)` で受理率が下がる主な原因は、この `δ` の上昇である。 -/
+theorem scale_sign_shift {τ Mf Mk δf δk ς : ℝ} (hτ : 0 < τ) (hf : 0 < Mf) (hk : 0 < Mk)
+    (hς : 0 < ς) :
+    Phi ((Real.log (τ / Mf) - δf) / ς) < Phi ((Real.log (τ / Mk) - δk) / ς) ↔
+      Real.log Mk + δk < Real.log Mf + δf := by
+  rw [Phi_strictMono.lt_iff_lt, div_lt_div_iff_of_pos_right hς, Real.log_div hτ.ne' hf.ne',
+    Real.log_div hτ.ne' hk.ne']
+  constructor <;> intro h <;> linarith
+
+/-- **幅が広がる場合も符号の法則は崩れる**: 位置が下がっても(`Mk < Mf < τ`)、幅の比 `ςk/ςf` が
+`log(τ/Mk)/log(τ/Mf)` を超えれば、受理率は下がる。 -/
+theorem scale_sign_fails_of_wider {τ Mf Mk ςf ςk : ℝ} (hk : 0 < Mk) (hkf : Mk < Mf) (hf : Mf < τ)
+    (hςf : 0 < ςf) (hςk : 0 < ςk) (hw : Real.log (τ / Mk) / Real.log (τ / Mf) < ςk / ςf) :
+    Phi (Real.log (τ / Mk) / ςk) < Phi (Real.log (τ / Mf) / ςf) := by
+  have hMf : 0 < Mf := hk.trans hkf
+  have hL : 0 < Real.log (τ / Mf) := Real.log_pos ((one_lt_div hMf).2 hf)
+  apply Phi_strictMono
+  rw [div_lt_div_iff₀ hL hςf] at hw
+  rw [div_lt_div_iff₀ hςk hςf]
+  linarith
+
+/-- 上の条件を満たす例(`τ = 0.15`、位置は 0.14 → 0.139、幅は 0.138 → 0.18)。 -/
+theorem scale_sign_fails_example :
+    Phi (Real.log (0.15 / 0.139) / 0.18) < Phi (Real.log (0.15 / 0.14) / 0.138) := by
+  have h14 : 0 < Real.log (0.15 / 0.14 : ℝ) := Real.log_pos (by norm_num)
+  refine scale_sign_fails_of_wider (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) ?_
+  rw [div_lt_div_iff₀ h14 (by norm_num)]
+  have h : Real.log ((0.15 / 0.139 : ℝ) ^ 9) < Real.log ((0.15 / 0.14 : ℝ) ^ 11) :=
+    Real.log_lt_log (by norm_num) (by norm_num)
+  rw [Real.log_pow, Real.log_pow] at h
+  push_cast at h
+  linarith
 
 /-- 吸収率 `a = (M(f) - M(κ∘f)) / M(f)`。 -/
 noncomputable def absorption (Mf Mk : ℝ) : ℝ := (Mf - Mk) / Mf
@@ -75,6 +111,40 @@ theorem additive_position_term_not_function_of_absorption (s : ℝ) (hs : s ≠ 
 theorem additive_position_term (Mf Mk s : ℝ) (hf : Mf ≠ 0) :
     -(Mk - Mf) / s = absorption Mf Mk * (Mf / s) := by
   unfold absorption; field_simp; ring
+
+/-! ## 分布の形を仮定しない版
+
+`S = M · ξ`(`ξ` の分布は被験体によらず共通)だけを仮定する。正規分布(`ξ = exp(ς Z)`)は1つの近似である。 -/
+
+/-- `ξ` の分布が `μ` のときの受理率 `P[M ξ < τ]`。 -/
+noncomputable def lawRate (μ : Measure ℝ) (τ M : ℝ) : ℝ := μ.real {ξ | M * ξ < τ}
+
+/-- 受理率は比 `τ/M` だけで決まる。 -/
+theorem lawRate_eq (μ : Measure ℝ) {τ M : ℝ} (hM : 0 < M) :
+    lawRate μ τ M = μ.real (Iio (τ / M)) := by
+  unfold lawRate
+  congr 1
+  ext ξ
+  rw [mem_ofPred_eq, mem_Iio, lt_div_iff₀ hM, mul_comm]
+
+/-- **符号の法則(分布の形によらない)**: `ξ` の分布が共通なら、位置が下がって受理率が下がることはない。 -/
+theorem lawRate_antitone (μ : Measure ℝ) [IsFiniteMeasure μ] {τ Mf Mk : ℝ} (hτ : 0 < τ)
+    (hk : 0 < Mk) (hkf : Mk ≤ Mf) : lawRate μ τ Mf ≤ lawRate μ τ Mk := by
+  rw [lawRate_eq μ (hk.trans_le hkf), lawRate_eq μ hk]
+  exact measureReal_mono (Iio_subset_Iio (div_le_div_of_nonneg_left hτ.le hk hkf))
+
+/-- 2つの境目 `τ/M(f)` と `τ/M(κ∘f)` の間に `ξ` の質量があれば、位置が下がると受理率は必ず上がる。 -/
+theorem lawRate_strict (μ : Measure ℝ) [IsFiniteMeasure μ] {τ Mf Mk : ℝ} (hτ : 0 < τ)
+    (hk : 0 < Mk) (hkf : Mk ≤ Mf) (hmass : 0 < μ.real (Ico (τ / Mf) (τ / Mk))) :
+    lawRate μ τ Mf < lawRate μ τ Mk := by
+  have hle : τ / Mf ≤ τ / Mk := div_le_div_of_nonneg_left hτ.le hk hkf
+  have hsplit : μ.real (Iio (τ / Mk)) = μ.real (Iio (τ / Mf)) + μ.real (Ico (τ / Mf) (τ / Mk)) := by
+    have hd : Disjoint (Iio (τ / Mf)) (Ico (τ / Mf) (τ / Mk)) :=
+      disjoint_left.2 fun _ h1 h2 => not_lt_of_ge h2.1 h1
+    rw [← Iio_union_Ico_eq_Iio hle]
+    exact measureReal_union hd measurableSet_Ico
+  rw [lawRate_eq μ (hk.trans_le hkf), lawRate_eq μ hk, hsplit]
+  linarith
 
 /-! ## 位置の測定誤差 -/
 
