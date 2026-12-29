@@ -21,8 +21,9 @@
 - 作業指示書と報告書: [M1-h](../TASK-M1H.md)、[M2](../TASK-M2.md)、[M2R](../TASK-M2R.md)、[M2R報告](../REPORT-M2R.md)、[scorer](../TASK-SCORER.md)、[M1-g再測定](../REDO-M1G.md)
 - 生データ: [m1c](../m1c-results/)、[m1d](../m1d-results/)、[m1e](../m1e-results/)、[m1f](../m1f-results/)、[m1g](../m1g-results/)、[m1h](../m1h-results/)、[m2](../m2-results/)、[m2r](../m2r-results/)
 
-## REV・REV2
+## REV・REV2・REV3
 
 - 記録: [FREEZE-REV1](../FREEZE-REV1.md)、[REPORT-REV1](../REPORT-REV1.md)、[REV設計](../REV-DESIGN.md)、[REV登録草案](../REV-REGISTRATION-DRAFT.md)、[REV完了記録](../REV-COMPLETION.md)
 - REV2の記録: [設計](../REV2-DESIGN.md)、[登録草案](../REV2-REGISTRATION-DRAFT.md)、[完了記録](../REV2-COMPLETION.md)、[作業指示](../TASK-REV2.md)、[理論追記草案](../THEORY-TRUST-ADDENDUM-DRAFT.md)
+- REV3の記録: [完了記録](../REV3-COMPLETION.md)、[検証](../verification/README.md)
 - 生データ: [rev-results](../rev-results/)、[rev1-results](../rev1-results/)

@@ -3,6 +3,7 @@
 [THEORY-TRUST.md](../THEORY-TRUST.md)(信頼の運搬の理論)が正しいかを、証明・再計算・新しい測定で確かめた記録とコード。
 結果のまとめは [THEORY-TRUST.md](../THEORY-TRUST.md) の第11節と [報告書(PDF)](report/theory-verification-report.pdf)、証明は [REPORT-LEAN.md](../REPORT-LEAN.md) と [lean/](../lean/) にある。
 `nichika/` の実装・凍結済みの記録・登録ブロックは変えていない。
+訂正版の式は、2026-12-29 に次の版 rev3 として採用した(THEORY-TRUST.md 第10.10節、[REV3-COMPLETION.md](../REV3-COMPLETION.md))。報告書(PDF)は採用前の版で、8章の1つ目の問いはこの採用で決まった。
 
 ## 登録してから測定したもの
 

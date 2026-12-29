@@ -21,8 +21,9 @@ The root-level records stay at their original paths because frozen manifests, re
 - Task orders and reports: [M1-h](../TASK-M1H.md), [M2](../TASK-M2.md), [M2R](../TASK-M2R.md), [M2R report](../REPORT-M2R.md), [scorer](../TASK-SCORER.md), [M1-g redo](../REDO-M1G.md)
 - Raw results: [m1c](../m1c-results/), [m1d](../m1d-results/), [m1e](../m1e-results/), [m1f](../m1f-results/), [m1g](../m1g-results/), [m1h](../m1h-results/), [m2](../m2-results/), [m2r](../m2r-results/)
 
-## REV and REV2
+## REV, REV2 and REV3
 
 - Records: [FREEZE-REV1](../FREEZE-REV1.md), [REPORT-REV1](../REPORT-REV1.md), [REV design](../REV-DESIGN.md), [REV registration draft](../REV-REGISTRATION-DRAFT.md), [REV completion](../REV-COMPLETION.md)
 - REV2 records: [design](../REV2-DESIGN.md), [registration draft](../REV2-REGISTRATION-DRAFT.md), [completion](../REV2-COMPLETION.md), [task](../TASK-REV2.md), [theory addendum draft](../THEORY-TRUST-ADDENDUM-DRAFT.md)
+- REV3 records: [completion](../REV3-COMPLETION.md), [verification](../verification/README.md)
 - Raw results: [rev-results](../rev-results/), [rev1-results](../rev1-results/)
