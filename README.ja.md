@@ -1,12 +1,18 @@
-# Nichika
+# closure-probe
 
-[![lean](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml)
+[![lean](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml)
 
 [English](README.md) | 日本語
 
-学習済みのニューラルネットワークが、「回転」の規則をどれだけ正しく身に付けたかを測るPythonの研究用ツールです。
+正解率だけでは見えない、ニューラルネットワークの「間違い方の規則性」を測るPythonの研究用ツールです。
 
-入力を少し回転させ、出力がそれに合わせて規則的に変わるかを調べます。正解率だけでは分からない、間違い方の規則性を見るためのものです。
+題材は3次元の回転です。入力を少し回転させ、出力がそれに合わせて規則的に変わるかを調べると、ネットワークが回転の規則をどれだけ身に付けたかが分かります。
+
+## 特徴
+
+- **判定基準を先に固定**: 基準は実験の前に決めて記録し、変わっていないことをハッシュ値で検査します
+- **理論をLean 4で証明**: 理論の導出を定理42本と補題10本で検証しました。この過程で、理論の文書にあった境界条件の誤りを1か所見つけ、直しています
+- **記録を公開**: 判定基準、報告書、実験データをこのリポジトリに置いています
 
 ## 対象
 
@@ -24,14 +30,15 @@ Cのうち、出力を補正すれば規則に従うものをBと呼びます。
 
 ## インストール
 
-Python 3.10以上と、g++などのC++コンパイラーが必要です。
+Python 3.10以上と、g++などのC++コンパイラーが必要です。先に、計算を担当する[closure-scorer](https://github.com/sh-sunfaded/closure-scorer)を入れます。
 
 ```sh
-pip install git+https://github.com/sh-sunfaded/nichika
+pip install git+https://github.com/sh-sunfaded/closure-scorer
+pip install git+https://github.com/sh-sunfaded/closure-probe
 nichika demo
 ```
 
-`nichika demo` は、規則に従う例と従わない例、学習済みの小さなネットワークを測って比べます。
+Pythonパッケージとコマンドの名前は `nichika` です。`nichika demo` は、規則に従う例と従わない例、学習済みの小さなネットワークを測って比べます。
 
 ## 使い方
 
@@ -50,7 +57,7 @@ print(classify(profile))
 ## 研究の記録
 
 - [測定の詳細](docs/measurements.ja.md): 指標の定義と、各実験の実行方法
-- [研究記録の索引](docs/research-records.ja.md): 凍結基準・作業指示書・報告書・結果ディレクトリの案内
+- [研究記録の索引](docs/research-records.ja.md): 直下にある `FREEZE`・`TASK`・`REPORT` などのファイルと、結果ディレクトリの案内
 - [FREEZE.md](FREEZE.md): 実験の前に固定した判定基準
 - [REPORT-LEAN.md](REPORT-LEAN.md): 信頼の運搬の理論(THEORY-TRUST.md)の導出を Lean 4 で証明した報告
 
