@@ -1,12 +1,18 @@
-# Nichika
+# closure-probe
 
-[![lean](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/nichika/actions/workflows/lean.yml)
+[![lean](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/sh-sunfaded/closure-probe/actions/workflows/lean.yml)
 
 English | [日本語](README.ja.md)
 
-A Python research tool that measures how well a trained neural network has learned the rules of rotation.
+A Python research tool that measures the structure in a neural network's errors, which accuracy alone does not show.
 
-It rotates the input slightly and checks whether the output changes in a matching, regular way. This shows structure in a network's errors that accuracy alone does not.
+The test case is 3D rotation. It rotates the input slightly and checks whether the output changes in a matching, regular way. This shows how well the network has learned the rules of rotation.
+
+## Highlights
+
+- **Criteria fixed in advance**: the criteria are recorded before each experiment, and hashes check that they have not changed
+- **Theory proved in Lean 4**: 42 theorems and 10 lemmas verify the derivations. The work exposed one wrong boundary condition in the theory document, which has been corrected
+- **Open records**: the criteria, reports and experiment data are in this repository
 
 ## What it can measure
 
@@ -24,14 +30,15 @@ A C result that follows the rules once its output is corrected is called B. `cla
 
 ## Installation
 
-You need Python 3.10 or later and a C++ compiler such as g++.
+You need Python 3.10 or later and a C++ compiler such as g++. Install [closure-scorer](https://github.com/sh-sunfaded/closure-scorer), which does the heavy computation, first.
 
 ```sh
-pip install git+https://github.com/sh-sunfaded/nichika
+pip install git+https://github.com/sh-sunfaded/closure-scorer
+pip install git+https://github.com/sh-sunfaded/closure-probe
 nichika demo
 ```
 
-`nichika demo` measures and compares examples that follow the rules, examples that do not, and a small trained network.
+The Python package and the command are named `nichika`. `nichika demo` measures and compares examples that follow the rules, examples that do not, and a small trained network.
 
 ## Usage
 
@@ -50,7 +57,7 @@ To measure your own network, pass a function of the form above instead of `subje
 ## Research records
 
 - [Measurement details](docs/measurements.md): metric definitions and how to run each experiment
-- [Research record index](docs/research-records.md): frozen criteria, task orders, reports, and result directories
+- [Research record index](docs/research-records.md): a guide to the `FREEZE`, `TASK` and `REPORT` files at the top level, and to the result directories
 - [FREEZE.md](FREEZE.md): criteria fixed before the experiments (Japanese)
 - [REPORT-LEAN.md](REPORT-LEAN.md): Lean 4 proofs of the derivations in the trust-transport theory (THEORY-TRUST.md) (Japanese)
 
