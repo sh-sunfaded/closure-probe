@@ -11,7 +11,7 @@ The test case is 3D rotation. It rotates the input slightly and checks whether t
 ## Highlights
 
 - **Criteria fixed in advance**: the criteria are recorded before each experiment, and hashes check that they have not changed
-- **Theory proved in Lean 4**: 42 theorems and 10 lemmas verify the derivations. The work exposed one wrong boundary condition in the theory document, which has been corrected
+- **Theory proved in Lean 4**: 71 theorems and 12 lemmas verify the derivations. This work and a [check against new measurements](verification/report/theory-verification-report.pdf) (PDF, in Japanese) exposed errors in the theory document, which have been corrected
 - **Open records**: the criteria, reports and experiment data are in this repository
 
 ## What it can measure
