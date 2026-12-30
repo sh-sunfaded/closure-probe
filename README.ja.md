@@ -61,6 +61,10 @@ print(classify(profile))
 - [FREEZE.md](FREEZE.md): 実験の前に固定した判定基準
 - [REPORT-LEAN.md](REPORT-LEAN.md): 信頼の運搬の理論(THEORY-TRUST.md)の導出を Lean 4 で証明した報告
 
+## 作者とAIの分担
+
+理論の考案と構築は作者(Kennedy)が行い、実装、実験、Lean 4での証明などの実作業はAIが担当しました。
+
 ## 開発
 
 ```sh

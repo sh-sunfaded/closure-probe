@@ -61,6 +61,10 @@ To measure your own network, pass a function of the form above instead of `subje
 - [FREEZE.md](FREEZE.md): criteria fixed before the experiments (Japanese)
 - [REPORT-LEAN.md](REPORT-LEAN.md): Lean 4 proofs of the derivations in the trust-transport theory (THEORY-TRUST.md) (Japanese)
 
+## Author and use of AI
+
+The author (Kennedy) conceived and built the theory. AI carried out the practical work, including the implementation, the experiments and the Lean 4 proofs.
+
 ## Development
 
 ```sh
