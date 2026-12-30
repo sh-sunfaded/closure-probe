@@ -36,8 +36,10 @@ Demo with 4 subjects (positive, negative, negative control, and trained MLP):
 
 ```console
 $ nichika demo            # tabular (both tasks)
-$ nichika demo --json     # JSON for machine reading
+$ nichika demo --json     # JSON for machine reading (both tasks)
 ```
+
+In the JSON, the first task is under `subjects` and the second under `task2`. `python -m nichika demo --json` uses the frozen entry point and prints only the first task.
 
 M1-c main measurement (one condition = JSON per task × training steps):
 

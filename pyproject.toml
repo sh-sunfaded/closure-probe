@@ -19,7 +19,7 @@ classifiers = [
 dependencies = ["nichika-scorer>=0.1.0"]
 
 [project.scripts]
-nichika = "nichika.cli:main"
+nichika = "nichika.cli_demo:main"
 
 [tool.setuptools.packages.find]
 include = ["nichika*"]

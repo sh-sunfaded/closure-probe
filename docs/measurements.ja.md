@@ -36,8 +36,10 @@ delta^gamma(x) = f(gamma・x) ⊗ f(x)^-1
 
 ```console
 $ nichika demo            # 表形式(両タスク)
-$ nichika demo --json     # 機械読み取り向けJSON
+$ nichika demo --json     # 機械読み取り向けJSON(両タスク)
 ```
+
+JSONでは、第1タスクの結果が`subjects`に、第2タスクの結果が`task2`に入ります。`python -m nichika demo --json`は凍結済みの入口を使うので、第1タスクだけを出します。
 
 M1-c本測定(1条件=タスクx学習ステップ数ごとにJSONを出力):
 
